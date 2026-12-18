@@ -1,6 +1,7 @@
 {
     "version": 2,
     "framework": null,
+    "regions": ["sin1"],
     "outputDirectory": "public",
     "functions": {
         "api/index.php": {
@@ -10,14 +11,17 @@
     "routes": [
         {
             "src": "/images/(.*)",
+            "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
             "dest": "/images/$1"
         },
         {
             "src": "/storage/(.*)",
+            "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
             "dest": "/storage/$1"
         },
         {
             "src": "/build/(.*)",
+            "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
             "dest": "/build/$1"
         },
         {
