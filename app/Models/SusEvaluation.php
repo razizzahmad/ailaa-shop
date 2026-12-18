@@ -85,3 +85,4 @@ class SusEvaluation extends Model
         return 'D/F (Kurang / Poor)';
     }
 }
+

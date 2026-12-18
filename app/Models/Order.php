@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Order extends Model
@@ -11,6 +12,7 @@ class Order extends Model
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
         'order_number',
         'customer_name',
         'customer_email',
@@ -22,6 +24,8 @@ class Order extends Model
         'shipping_courier',
         'shipping_cost',
         'payment_method',
+        'customer_bank_name',
+        'customer_bank_account',
         'payment_status',
         'order_status',
         'subtotal',
@@ -43,9 +47,35 @@ class Order extends Model
         ];
     }
 
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    /**
+     * Resolve payment proof public URL safely regardless of stored prefix.
+     */
+    public function getPaymentProofUrlAttribute(): ?string
+    {
+        if (! $this->payment_proof) {
+            return null;
+        }
+
+        if (str_starts_with($this->payment_proof, 'http://') || str_starts_with($this->payment_proof, 'https://')) {
+            return $this->payment_proof;
+        }
+
+        $cleanPath = ltrim($this->payment_proof, '/');
+        if (! str_starts_with($cleanPath, 'storage/')) {
+            $cleanPath = 'storage/' . $cleanPath;
+        }
+
+        return asset($cleanPath);
     }
 
     public function getStatusLabelAttribute(): string
@@ -82,3 +112,4 @@ class Order extends Model
         };
     }
 }
+

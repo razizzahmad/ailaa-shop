@@ -149,7 +149,7 @@
                     <div>
                         <label class="block text-xs font-bold text-gray-700 mb-1.5">Peran / Kategori Responden <span class="text-rose-600">*</span></label>
                         <select name="respondent_role" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white focus:outline-none focus:border-indigo-600">
-                            <option value="Pembeli">Pembeli / Konsumen (Mencoba Guest Checkout)</option>
+                            <option value="Pembeli">Pembeli / Konsumen (Daftar, Belanja & Checkout)</option>
                             <option value="Admin">Pemilik Toko / Admin Inventori</option>
                             <option value="Penguji">Penguji Sistem / Rekan Peneliti</option>
                         </select>
@@ -161,9 +161,9 @@
                     $susQuestions = [
                         1 => 'Saya merasa akan sering menggunakan sistem e-commerce Ailaa Shop ini di masa mendatang.',
                         2 => 'Saya merasa sistem ini terlalu rumit untuk digunakan.',
-                        3 => 'Saya merasa sistem ini sangat mudah untuk digunakan dalam berbelanja pakaian dan mukena.',
+                        3 => 'Saya merasa sistem ini sangat mudah untuk digunakan dalam berbelanja pakaian dan brand lokal.',
                         4 => 'Saya merasa membutuhkan bantuan orang teknis untuk dapat menggunakan sistem ini.',
-                        5 => 'Saya merasa berbagai fitur (katalog, keranjang, stok real-time, invoice) terintegrasi dengan sangat baik.',
+                        5 => 'Saya merasa berbagai fitur (akun login, katalog, keranjang, stok real-time, invoice) terintegrasi dengan sangat baik.',
                         6 => 'Saya merasa terlalu banyak hal yang tidak konsisten pada sistem ini.',
                         7 => 'Saya merasa orang lain akan dapat mempelajari dan memahami sistem ini dengan sangat cepat.',
                         8 => 'Saya merasa sistem ini sangat membingungkan saat digunakan.',
@@ -286,3 +286,4 @@
 </script>
 @endpush
 @endsection
+

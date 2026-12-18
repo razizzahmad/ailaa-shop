@@ -31,10 +31,10 @@
                 <a href="{{ route('admin.reports.index', ['period' => 'last_month']) }}" class="px-3 py-1.5 rounded-xl text-xs font-bold transition {{ $period === 'last_month' ? 'bg-sage-700 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                     Bulan Lalu
                 </a>
-                <button type="button" onclick="window.print()" class="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition flex items-center gap-1.5 shadow-sm">
+                <a href="{{ route('admin.reports.print', request()->query()) }}" target="_blank" class="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition flex items-center gap-1.5 shadow-sm">
                     <i class="fa-solid fa-print"></i>
                     <span>Cetak Laporan</span>
-                </button>
+                </a>
             </div>
         </div>
 
@@ -77,7 +77,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Total Unit Terjual</span>
             <span class="text-2xl font-black text-slate-900 block">{{ $totalUnitsSold }} Pcs</span>
-            <span class="text-[11px] text-purple-600 font-semibold mt-1 block">Mukena & busana terkirim</span>
+            <span class="text-[11px] text-purple-600 font-semibold mt-1 block">Brand Lokal & busana terkirim</span>
         </div>
 
     </div>
@@ -214,3 +214,4 @@
 
 </div>
 @endsection
+

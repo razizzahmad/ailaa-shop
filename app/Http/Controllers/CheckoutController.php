@@ -8,6 +8,7 @@ use App\Models\ProductVariant;
 use App\Models\StockLog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -60,6 +61,8 @@ class CheckoutController extends Controller
             'postal_code' => 'nullable|string|max:10',
             'shipping_courier' => 'required|string',
             'payment_method' => 'required|in:bank_transfer,cod,qris',
+            'customer_bank_name' => 'nullable|string|max:60',
+            'customer_bank_account' => 'nullable|string|max:50',
             'notes' => 'nullable|string|max:500',
         ]);
 
@@ -118,8 +121,9 @@ class CheckoutController extends Controller
                     ];
                 }
 
-                // 2. Create Order
+                // 2. Create Order linked to authenticated user
                 $order = Order::create([
+                    'user_id' => Auth::id(),
                     'order_number' => $orderNumber,
                     'customer_name' => $request->customer_name,
                     'customer_phone' => $request->customer_phone,
@@ -131,12 +135,27 @@ class CheckoutController extends Controller
                     'shipping_courier' => $courierName,
                     'shipping_cost' => $shippingCost,
                     'payment_method' => $request->payment_method,
-                    'payment_status' => $request->payment_method === 'cod' ? 'unpaid' : 'unpaid',
+                    'customer_bank_name' => $request->customer_bank_name,
+                    'customer_bank_account' => $request->customer_bank_account,
+                    'payment_status' => 'unpaid',
                     'order_status' => 'pending',
                     'subtotal' => $subtotal,
                     'total_amount' => $subtotal + $shippingCost,
                     'notes' => $request->notes,
                 ]);
+
+                // Save/update address & bank info on user profile if requested
+                if ($request->boolean('save_profile') && Auth::check()) {
+                    Auth::user()->update([
+                        'phone' => $request->customer_phone,
+                        'address' => $request->shipping_address,
+                        'city' => $request->shipping_city,
+                        'province' => $request->shipping_province,
+                        'postal_code' => $request->postal_code,
+                        'bank_name' => $request->customer_bank_name ?: Auth::user()->bank_name,
+                        'bank_account_number' => $request->customer_bank_account ?: Auth::user()->bank_account_number,
+                    ]);
+                }
 
                 // 3. Create OrderItems, deduct variant stock, and write stock logs
                 foreach ($orderItemsData as $itemData) {
@@ -223,3 +242,4 @@ class CheckoutController extends Controller
         return back()->with('error', 'Gagal mengunggah bukti pembayaran.');
     }
 }
+

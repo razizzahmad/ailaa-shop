@@ -36,8 +36,8 @@ class TestingController extends Controller
             [
                 'id' => 'TC-01',
                 'module' => 'Katalog & Filter',
-                'scenario' => 'Pengguna memilih kategori "Mukena Brand Sendiri" pada katalog',
-                'expected' => 'Sistem hanya menampilkan daftar produk mukena brand lokal Ailaa Shop',
+                'scenario' => 'Pengguna memilih kategori atau filter "Koleksi Brand Lokal" pada katalog',
+                'expected' => 'Sistem hanya menampilkan daftar produk sesuai kategori dan filter brand lokal Ailaa Shop',
                 'status' => 'Berhasil (Pass)',
             ],
             [
@@ -50,28 +50,28 @@ class TestingController extends Controller
             [
                 'id' => 'TC-03',
                 'module' => 'Keranjang Belanja',
-                'scenario' => 'Pengguna memasukkan produk ke keranjang tanpa melakukan registrasi akun (Guest Cart)',
-                'expected' => 'Item berhasil tersimpan di keranjang sesi dengan validasi stok varian tanpa error login',
+                'scenario' => 'Pengguna memasukkan produk ke keranjang dan mengubah jumlah pembelian melebihi stok',
+                'expected' => 'Item tersimpan sesuai stok tersedia dan sistem menolak jumlah yang melebihi ketersediaan stok varian',
                 'status' => 'Berhasil (Pass)',
             ],
             [
                 'id' => 'TC-04',
                 'module' => 'Checkout & Inventori',
-                'scenario' => 'Pengguna mengisi formulir checkout dan mengonfirmasi pesanan 2 unit mukena',
-                'expected' => 'Pesanan berhasil terbuat (Nomor Order unik) dan stok varian di inventori otomatis berkurang 2 unit secara atomic',
+                'scenario' => 'Customer yang sudah login mengisi formulir checkout dan mengonfirmasi pesanan 2 unit produk',
+                'expected' => 'Pesanan berhasil terbuat (Nomor Order unik), terhubung ke akun customer, dan stok varian di inventori otomatis berkurang 2 unit secara atomic',
                 'status' => 'Berhasil (Pass)',
             ],
             [
                 'id' => 'TC-05',
                 'module' => 'Peringatan Stok Menipis',
-                'scenario' => 'Stok produk mukena brand sendiri berkurang hingga mencapai atau di bawah batas ambang (min_stock_alert)',
-                'expected' => 'Dashboard admin dan inventori otomatis memunculkan notifikasi peringatan stok menipis khusus brand sendiri untuk produksi ulang',
+                'scenario' => 'Stok produk brand lokal berkurang hingga mencapai atau di bawah batas ambang (min_stock_alert)',
+                'expected' => 'Dashboard admin dan inventori otomatis memunculkan notifikasi peringatan stok menipis untuk perencanaan restock/produksi ulang',
                 'status' => 'Berhasil (Pass)',
             ],
             [
                 'id' => 'TC-06',
                 'module' => 'Restock Inventori',
-                'scenario' => 'Admin menambahkan stok baru varian mukena pasca produksi ulang melalui modal Quick Restock',
+                'scenario' => 'Admin menambahkan stok baru varian produk melalui modal Quick Restock',
                 'expected' => 'Stok varian bertambah seketika dan riwayat penambahan tercatat otomatis pada Stock Audit Log',
                 'status' => 'Berhasil (Pass)',
             ],
@@ -87,6 +87,20 @@ class TestingController extends Controller
                 'module' => 'Pelacakan Pesanan',
                 'scenario' => 'Pembeli memasukkan Nomor Pesanan dan No. WhatsApp pada halaman Lacak Pesanan',
                 'expected' => 'Sistem menampilkan status terkini, rincian produk, dan timeline pengiriman pesanan',
+                'status' => 'Berhasil (Pass)',
+            ],
+            [
+                'id' => 'TC-09',
+                'module' => 'Registrasi & Proteksi Data Customer',
+                'scenario' => 'Pembeli mendaftar akun baru melalui halaman Registrasi dengan data alamat dan nomor rekening',
+                'expected' => 'Akun otomatis tercatat dengan role "customer", data alamat & rekening tersimpan aman pada halaman Akun Saya (/akun), dan otomatis terisi saat checkout',
+                'status' => 'Berhasil (Pass)',
+            ],
+            [
+                'id' => 'TC-10',
+                'module' => 'Login Terpadu & Kontrol Akses Role',
+                'scenario' => 'Pengguna masuk melalui halaman Login (/login) sebagai Admin vs Customer, dan Customer mencoba mengakses URL /admin',
+                'expected' => 'Admin langsung diarahkan ke Dashboard Portal Admin tanpa login ulang; Customer tidak melihat menu Portal Admin dan akses ke /admin otomatis ditolak',
                 'status' => 'Berhasil (Pass)',
             ],
         ];
@@ -146,3 +160,4 @@ class TestingController extends Controller
             ->with('success', "Terima kasih! Kuesioner SUS Anda berhasil disimpan dengan Skor SUS: {$score} / 100.");
     }
 }
+

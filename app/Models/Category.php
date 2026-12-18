@@ -30,4 +30,21 @@ class Category extends Model
     {
         return $this->hasMany(Product::class);
     }
+
+    /**
+     * Resolve category image URL for both external URLs and local storage paths.
+     */
+    public function getImageAttribute(?string $value): string
+    {
+        if (! $value) {
+            return asset('storage/products/atasan-wanita-sage-floral.jpg');
+        }
+
+        if (str_starts_with($value, 'http://') || str_starts_with($value, 'https://')) {
+            return $value;
+        }
+
+        return asset(ltrim($value, '/'));
+    }
 }
+

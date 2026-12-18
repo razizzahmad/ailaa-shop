@@ -16,7 +16,7 @@
         </a>
 
         <a href="{{ route('admin.inventory.index', ['status' => 'brand_mukena']) }}" class="p-4 rounded-2xl border transition {{ $currentStatus === 'brand_mukena' ? 'bg-rose-50 border-rose-500 shadow-sm' : 'bg-white border-slate-200 hover:border-rose-300' }}">
-            <span class="text-[11px] font-bold uppercase text-rose-600 block">🌟 Mukena Menipis</span>
+            <span class="text-[11px] font-bold uppercase text-rose-600 block">🌟 Brand Lokal Menipis</span>
             <span class="text-xl font-black text-rose-600 block mt-1">{{ $brandSendiriLowCount }}</span>
             <span class="text-[10px] text-rose-500 font-semibold">Butuh Produksi Ulang</span>
         </a>
@@ -43,7 +43,7 @@
                 Semua
             </a>
             <a href="{{ route('admin.inventory.index', ['status' => 'brand_mukena']) }}" class="px-3 py-1.5 rounded-xl text-xs font-bold transition {{ $currentStatus === 'brand_mukena' ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 hover:bg-rose-100' }}">
-                🌟 Peringatan Mukena Brand Sendiri
+                🌟 Peringatan Produk Brand Lokal
             </a>
             <a href="{{ route('admin.inventory.index', ['status' => 'low']) }}" class="px-3 py-1.5 rounded-xl text-xs font-bold transition {{ $currentStatus === 'low' ? 'bg-amber-500 text-slate-950' : 'bg-amber-50 text-amber-800 hover:bg-amber-100' }}">
                 Stok Menipis
@@ -233,7 +233,7 @@
 
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Catatan Restock / Keterangan Batch</label>
-                <input type="text" name="notes" placeholder="Contoh: Selesai jahit batch mukena 20 pcs" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200">
+                <input type="text" name="notes" placeholder="Contoh: Selesai jahit batch brand lokal 20 pcs" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200">
             </div>
 
             <div class="pt-2 flex items-center justify-end gap-3">
@@ -264,3 +264,4 @@
 </script>
 @endpush
 @endsection
+

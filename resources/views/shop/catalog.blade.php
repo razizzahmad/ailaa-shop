@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Katalog Produk Pakaian & Mukena - Ailaa Shop')
+@section('title', 'Katalog Produk Pakaian & Brand Lokal - Ailaa Shop')
 
 @section('content')
 <div class="bg-sage-900 text-white py-10 mb-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 class="font-serif-luxury text-3xl sm:text-4xl font-bold">Katalog Produk</h1>
-        <p class="text-xs sm:text-sm text-sage-200 mt-1">Telusuri ragam koleksi mukena brand sendiri, gamis, tunik, hijab, dan pakaian koko berkualitas.</p>
+        <p class="text-xs sm:text-sm text-sage-200 mt-1">Telusuri ragam koleksi pakaian brand lokal pilihan dan produk eksklusif berkualitas tinggi.</p>
     </div>
 </div>
 
@@ -41,7 +41,7 @@
                             <input type="checkbox" name="brand_sendiri" value="1" {{ request('brand_sendiri') ? 'checked' : '' }} onchange="this.form.submit()" class="rounded text-sage-700 focus:ring-sage-600 w-4 h-4">
                             <span class="text-xs font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full">🌟 Khusus Brand Sendiri</span>
                         </label>
-                        <p class="text-[11px] text-gray-500 mt-1 pl-6">Hanya tampilkan produk mukena & busana produksi Ailaa Shop.</p>
+                        <p class="text-[11px] text-gray-500 mt-1 pl-6">Hanya tampilkan produk brand lokal & busana produksi Ailaa Shop.</p>
                     </div>
 
                     <!-- Category Filter -->
@@ -189,3 +189,4 @@
     </div>
 </div>
 @endsection
+

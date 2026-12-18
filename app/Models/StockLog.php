@@ -51,3 +51,4 @@ class StockLog extends Model
         };
     }
 }
+

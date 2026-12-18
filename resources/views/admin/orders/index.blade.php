@@ -53,7 +53,7 @@
                     <tr>
                         <th class="py-3.5 px-4">No. Pesanan</th>
                         <th class="py-3.5 px-4">Tanggal Masuk</th>
-                        <th class="py-3.5 px-4">Pembeli (Guest)</th>
+                        <th class="py-3.5 px-4">Pembeli / Customer</th>
                         <th class="py-3.5 px-4">Total Tagihan</th>
                         <th class="py-3.5 px-4">Metode Bayar</th>
                         <th class="py-3.5 px-4">Status Pesanan</th>
@@ -127,3 +127,4 @@
 
 </div>
 @endsection
+

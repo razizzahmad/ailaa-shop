@@ -24,22 +24,40 @@
                         <span>Informasi Pembeli / Penerima</span>
                     </h2>
 
+                    @php $authUser = auth()->user(); @endphp
+
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-bold text-gray-700 mb-1.5">Nama Lengkap <span class="text-rose-600">*</span></label>
-                            <input type="text" name="customer_name" value="{{ old('customer_name') }}" placeholder="Contoh: Siti Fathimah" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600 focus:ring-1 focus:ring-sage-600">
+                            <input type="text" name="customer_name" value="{{ old('customer_name', $authUser?->name) }}" placeholder="Contoh: Siti Fathimah" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600 focus:ring-1 focus:ring-sage-600">
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold text-gray-700 mb-1.5">No. WhatsApp / HP Aktif <span class="text-rose-600">*</span></label>
-                            <input type="tel" name="customer_phone" value="{{ old('customer_phone') }}" placeholder="Contoh: 081234567890" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600 focus:ring-1 focus:ring-sage-600">
+                            <input type="tel" name="customer_phone" value="{{ old('customer_phone', $authUser?->phone) }}" placeholder="Contoh: 082279156932" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600 focus:ring-1 focus:ring-sage-600">
                             <span class="text-[10px] text-gray-400">Digunakan untuk konfirmasi pesanan dan update resi.</span>
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1.5">Alamat Email <span class="text-gray-400 font-normal">(Opsional)</span></label>
-                        <input type="email" name="customer_email" value="{{ old('customer_email') }}" placeholder="email@contoh.com" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
+                        <label class="block text-xs font-bold text-gray-700 mb-1.5">Alamat Email</label>
+                        <input type="email" name="customer_email" value="{{ old('customer_email', $authUser?->email) }}" placeholder="email@contoh.com" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-gray-100">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">Bank / E-Wallet Pembeli <span class="text-gray-400 font-normal">(Opsional)</span></label>
+                            <select name="customer_bank_name" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white focus:outline-none focus:border-sage-600">
+                                <option value="">-- Pilih Bank / E-Wallet --</option>
+                                @foreach(['BCA', 'BRI', 'Mandiri', 'BNI', 'BSI', 'DANA', 'OVO', 'GoPay', 'ShopeePay'] as $bank)
+                                    <option value="{{ $bank }}" {{ old('customer_bank_name', $authUser?->bank_name) === $bank ? 'selected' : '' }}>{{ $bank }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">Nomor Rekening Pembeli <span class="text-gray-400 font-normal">(Untuk verifikasi & refund)</span></label>
+                            <input type="text" name="customer_bank_account" value="{{ old('customer_bank_account', $authUser?->bank_account_number) }}" placeholder="Contoh: 1234567890" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
+                        </div>
                     </div>
                 </div>
 
@@ -52,27 +70,32 @@
 
                     <div>
                         <label class="block text-xs font-bold text-gray-700 mb-1.5">Alamat Lengkap (Jalan, No. Rumah, RT/RW, Patokan) <span class="text-rose-600">*</span></label>
-                        <textarea name="shipping_address" rows="3" placeholder="Contoh: Jl. Mawar No. 15, RT 02/RW 04, Kel. Sukamaju, Kec. Cilandak (Depan Masjid Al-Ikhlas)" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">{{ old('shipping_address') }}</textarea>
+                        <textarea name="shipping_address" rows="3" placeholder="Contoh: Jl. Mawar No. 15, RT 02/RW 04, Kel. Sukamaju, Kec. Cilandak" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">{{ old('shipping_address', $authUser?->address) }}</textarea>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
                             <label class="block text-xs font-bold text-gray-700 mb-1.5">Kota / Kabupaten <span class="text-rose-600">*</span></label>
-                            <input type="text" name="shipping_city" value="{{ old('shipping_city', 'Jakarta') }}" placeholder="Jakarta / Bandung / dll" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
+                            <input type="text" name="shipping_city" value="{{ old('shipping_city', $authUser?->city ?: 'Bandar Lampung') }}" placeholder="Bandar Lampung / Jakarta / dll" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 mb-1.5">Provinsi</label>
-                            <input type="text" name="shipping_province" value="{{ old('shipping_province', 'DKI Jakarta') }}" placeholder="DKI Jakarta / Jabar" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
+                            <input type="text" name="shipping_province" value="{{ old('shipping_province', $authUser?->province ?: 'Lampung') }}" placeholder="Lampung / DKI Jakarta" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 mb-1.5">Kode Pos</label>
-                            <input type="text" name="postal_code" value="{{ old('postal_code') }}" placeholder="12430" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
+                            <input type="text" name="postal_code" value="{{ old('postal_code', $authUser?->postal_code) }}" placeholder="35111" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
                         </div>
                     </div>
 
+                    <label class="flex items-center gap-2 text-xs text-sage-800 bg-sage-50 border border-sage-100 px-3.5 py-2.5 rounded-xl cursor-pointer">
+                        <input type="checkbox" name="save_profile" value="1" checked class="rounded border-sage-300 text-sage-700 focus:ring-sage-600">
+                        <span>Simpan alamat pengiriman & nomor rekening ini secara aman ke profil akun saya</span>
+                    </label>
+
                     <div>
                         <label class="block text-xs font-bold text-gray-700 mb-1.5">Catatan Khusus untuk Penjual / Kurir</label>
-                        <input type="text" name="notes" value="{{ old('notes') }}" placeholder="Misal: Warna mukena sesuai foto, tolong jangan dibanting" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
+                        <input type="text" name="notes" value="{{ old('notes') }}" placeholder="Misal: Warna brand lokal sesuai foto, tolong jangan dibanting" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
                     </div>
                 </div>
 
@@ -300,3 +323,4 @@
     });
 </script>
 @endpush
+

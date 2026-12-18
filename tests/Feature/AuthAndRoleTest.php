@@ -1,0 +1,104 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use Tests\TestCase;
+
+class AuthAndRoleTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_guest_does_not_see_portal_admin_and_is_redirected_from_protected_routes(): void
+    {
+        $response = $this->get('/');
+        $response->assertStatus(200);
+        $response->assertDontSee('Portal Admin');
+        $response->assertSee('Masuk');
+        $response->assertSee('Daftar');
+
+        $this->get('/login')->assertStatus(200);
+        $this->get('/register')->assertStatus(200);
+
+        $this->get('/checkout')->assertRedirect('/login');
+        $this->get('/akun')->assertRedirect('/login');
+        $this->get('/admin')->assertRedirect('/login');
+    }
+
+    public function test_public_registration_always_creates_customer_with_protected_profile(): void
+    {
+        $response = $this->post('/register', [
+            'name' => 'Siti Pembeli',
+            'email' => 'siti@example.com',
+            'phone' => '082279156932',
+            'address' => 'Jl. Raden Intan No. 10',
+            'city' => 'Bandar Lampung',
+            'province' => 'Lampung',
+            'postal_code' => '35111',
+            'bank_name' => 'BCA',
+            'bank_account_number' => '1234567890',
+            'bank_account_name' => 'Siti Pembeli',
+            'password' => 'rahasia123',
+            'password_confirmation' => 'rahasia123',
+            'role' => 'admin', // Attempted privilege escalation must be ignored
+        ]);
+
+        $response->assertRedirect('/');
+
+        $user = User::where('email', 'siti@example.com')->first();
+        $this->assertNotNull($user);
+        $this->assertSame('customer', $user->role);
+        $this->assertSame('Jl. Raden Intan No. 10', $user->address);
+        $this->assertSame('BCA', $user->bank_name);
+        $this->assertSame('1234567890', $user->bank_account_number);
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_customer_can_access_account_but_is_blocked_from_admin_portal(): void
+    {
+        $customer = User::create([
+            'name' => 'Pembeli Biasa',
+            'email' => 'customer@example.com',
+            'phone' => '081200000001',
+            'password' => Hash::make('password123'),
+            'role' => 'customer',
+        ]);
+
+        $this->post('/login', [
+            'email' => 'customer@example.com',
+            'password' => 'password123',
+        ])->assertRedirect('/');
+
+        $this->actingAs($customer)->get('/')
+            ->assertStatus(200)
+            ->assertDontSee('Portal Admin')
+            ->assertSee('Pembeli Biasa');
+
+        $this->actingAs($customer)->get('/akun')->assertStatus(200);
+        $this->actingAs($customer)->get('/admin')->assertRedirect('/');
+        $this->actingAs($customer)->get('/admin/inventori')->assertRedirect('/');
+    }
+
+    public function test_admin_login_redirects_directly_to_admin_dashboard_without_second_login(): void
+    {
+        $admin = User::create([
+            'name' => 'Owner Ailaa Shop',
+            'email' => 'admin@ailaashop.com',
+            'phone' => '081234567890',
+            'password' => Hash::make('password'),
+            'role' => 'admin',
+        ]);
+
+        $this->post('/login', [
+            'email' => 'admin@ailaashop.com',
+            'password' => 'password',
+        ])->assertRedirect('/admin');
+
+        $this->actingAs($admin)->get('/admin')->assertStatus(200);
+        $this->actingAs($admin)->get('/')
+            ->assertStatus(200)
+            ->assertSee('Portal Admin');
+    }
+}

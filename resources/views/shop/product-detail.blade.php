@@ -45,8 +45,8 @@
                     <div class="p-3 rounded-xl bg-sage-50/60 border border-sage-100 text-xs text-sage-900 flex items-center gap-2.5">
                         <i class="fa-solid fa-bolt text-sage-700 text-base"></i>
                         <div>
-                            <div class="font-bold">Guest Checkout</div>
-                            <div class="text-[10px] text-sage-700">Belanja instan tanpa akun</div>
+                            <div class="font-bold">Transaksi Aman</div>
+                            <div class="text-[10px] text-sage-700">Data akun & alamat terlindungi</div>
                         </div>
                     </div>
                 </div>
@@ -185,7 +185,7 @@
                 <!-- Quick Help / Note -->
                 <div class="mt-8 pt-4 border-t border-gray-100 text-xs text-gray-500 flex items-center gap-2">
                     <i class="fa-solid fa-shield-halved text-sage-600"></i>
-                    <span>Sistem secara otomatis mengunci stok varian saat Anda melakukan pemesanan (Guest Checkout).</span>
+                    <span>Sistem secara otomatis mengunci dan mengurangi stok varian saat Anda menyelesaikan pemesanan melalui akun pembeli.</span>
                 </div>
             </div>
 
@@ -353,3 +353,4 @@
     });
 </script>
 @endpush
+

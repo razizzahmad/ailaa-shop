@@ -197,9 +197,9 @@
 
                 @if($order->payment_proof)
                     <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-                        <img src="{{ asset($order->payment_proof) }}" class="w-full max-h-64 object-contain">
+                        <img src="{{ $order->payment_proof_url }}" alt="Bukti Pembayaran" class="w-full max-h-64 object-contain">
                     </div>
-                    <a href="{{ asset($order->payment_proof) }}" target="_blank" class="block text-center text-xs font-semibold text-sage-700 hover:underline">
+                    <a href="{{ $order->payment_proof_url }}" target="_blank" class="block text-center text-xs font-semibold text-sage-700 hover:underline">
                         Buka Gambar Ukuran Penuh &rarr;
                     </a>
                 @else
@@ -233,3 +233,4 @@
 </script>
 @endpush
 @endsection
+

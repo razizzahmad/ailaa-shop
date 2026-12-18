@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Admin Dashboard') - Ailaa Shop Management</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-ailaa-square.png') }}">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,8 +54,8 @@
     <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col flex-shrink-0 border-r border-slate-800 transition-all duration-300 z-30">
         <!-- Brand Header -->
         <div class="h-20 flex items-center px-6 border-b border-slate-800 gap-3 bg-slate-950">
-            <div class="w-10 h-10 rounded-xl bg-sage-700 flex items-center justify-center text-white shadow-lg font-serif font-bold text-xl">
-                A
+            <div class="w-10 h-10 rounded-xl bg-slate-900 border border-amber-400/30 flex items-center justify-center p-1.5 shadow-lg overflow-hidden">
+                <img src="{{ asset('images/logo-ailaa-icon.png') }}" alt="Logo Ailaa Shop" class="w-full h-full object-contain">
             </div>
             <div>
                 <span class="font-serif font-bold text-lg text-white block leading-tight tracking-wide">Ailaa Shop</span>
@@ -86,7 +87,7 @@
                     <span>Kelola Inventori</span>
                 </div>
                 @if($lowStockAlertCount > 0)
-                    <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-rose-500 text-white animate-pulse" title="{{ $lowStockAlertCount }} stok mukena menipis!">
+                    <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-rose-500 text-white animate-pulse" title="{{ $lowStockAlertCount }} stok brand lokal menipis!">
                         {{ $lowStockAlertCount }}
                     </span>
                 @endif
@@ -184,7 +185,7 @@
                 @if($lowStockAlertCount > 0)
                     <a href="{{ route('admin.inventory.index', ['status' => 'brand_mukena']) }}" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold hover:bg-rose-100 transition shadow-sm">
                         <i class="fa-solid fa-triangle-exclamation text-rose-600"></i>
-                        <span>{{ $lowStockAlertCount }} Mukena Butuh Restock</span>
+                        <span>{{ $lowStockAlertCount }} Brand Lokal Butuh Restock</span>
                     </a>
                 @endif
             </div>
@@ -225,3 +226,4 @@
     @stack('scripts')
 </body>
 </html>
+

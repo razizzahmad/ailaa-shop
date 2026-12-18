@@ -33,10 +33,13 @@
         
         <!-- Header -->
         <div class="flex items-center justify-between border-b pb-6 border-gray-200">
-            <div>
-                <h1 class="font-serif text-2xl font-bold text-gray-900 tracking-wide">Ailaa Shop</h1>
-                <p class="text-xs text-gray-500">Butik Busana Muslimah & Mukena Eksklusif</p>
-                <p class="text-[10px] text-gray-400 mt-0.5">WhatsApp CS: +62 812-3456-7890 | Website: ailaashop.com</p>
+            <div class="flex items-center gap-3">
+                <img src="{{ asset('images/logo-ailaa-square.png') }}" alt="Logo Ailaa Shop" class="w-14 h-14 object-contain rounded-xl border border-gray-100 p-1">
+                <div>
+                    <h1 class="font-serif text-2xl font-bold text-gray-900 tracking-wide">Ailaa Shop</h1>
+                    <p class="text-xs text-gray-500">Butik Fashion & Pakaian Brand Lokal Eksklusif</p>
+                    <p class="text-[10px] text-gray-400 mt-0.5">WhatsApp CS: +62 822-7915-6932 | Website: ailaashop.com</p>
+                </div>
             </div>
             <div class="text-right">
                 <span class="text-xs font-bold text-gray-400 uppercase tracking-widest block">INVOICE & SURAT JALAN</span>
@@ -50,7 +53,7 @@
             <div class="space-y-1 p-3.5 rounded-xl bg-gray-50 border border-gray-100">
                 <span class="text-[10px] font-bold text-gray-400 uppercase block">PENGIRIM:</span>
                 <strong class="text-gray-900 block font-bold text-sm">Ailaa Shop Official</strong>
-                <span class="text-gray-600 block">Sentra Butik Muslimah, Indonesia</span>
+                <span class="text-gray-600 block">Sentra Fashion Brand Lokal, Indonesia</span>
                 <span class="text-gray-600 block">Telp / WA: 0812-3456-7890</span>
             </div>
 
@@ -134,3 +137,4 @@
 
 </body>
 </html>
+

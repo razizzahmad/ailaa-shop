@@ -152,7 +152,7 @@
                                 <i class="fa-solid fa-file-image text-emerald-600"></i>
                                 <span>Bukti transfer sudah berhasil diunggah.</span>
                             </div>
-                            <a href="{{ asset($order->payment_proof) }}" target="_blank" class="text-[11px] font-bold text-emerald-700 underline">Lihat Foto</a>
+                            <a href="{{ $order->payment_proof_url }}" target="_blank" class="text-[11px] font-bold text-emerald-700 underline">Lihat Foto</a>
                         </div>
                     @else
                         <form action="{{ route('order.uploadProof', $order->order_number) }}" method="POST" enctype="multipart/form-data" class="space-y-3">
@@ -170,7 +170,7 @@
                     $waText = urlencode("Halo Admin Ailaa Shop, saya ingin konfirmasi pesanan:\n\nNomor Pesanan: {$order->order_number}\nNama: {$order->customer_name}\nTotal: Rp " . number_format($order->total_amount, 0, ',', '.') . "\nMetode: {$order->payment_method_label}\n\nMohon dicek dan diproses ya min, terima kasih!");
                 @endphp
                 <div class="pt-2">
-                    <a href="https://wa.me/6281234567890?text={{ $waText }}" target="_blank" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2">
+                    <a href="https://wa.me/6282279156932?text={{ $waText }}" target="_blank" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2">
                         <i class="fa-brands fa-whatsapp text-lg"></i>
                         <span>Konfirmasi Langsung via WhatsApp</span>
                     </a>
@@ -248,3 +248,4 @@
     </div>
 </div>
 @endsection
+

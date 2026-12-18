@@ -49,3 +49,4 @@ class ProductVariant extends Model
         return $this->stock <= ($this->product->min_stock_alert ?? 5);
     }
 }
+

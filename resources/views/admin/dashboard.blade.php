@@ -2,7 +2,7 @@
 
 @section('title', 'Dashboard Ringkasan')
 @section('page_title', 'Dashboard Manajemen Toko')
-@section('page_subtitle', 'Pantau metrik penjualan, stok kritis mukena brand sendiri, dan pesanan terbaru')
+@section('page_subtitle', 'Pantau metrik penjualan, stok kritis produk brand lokal, dan pesanan terbaru')
 
 @section('content')
 <div class="space-y-8">
@@ -55,7 +55,7 @@
         <!-- Peringatan Stok Menipis -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex items-center justify-between">
             <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Peringatan Stok Mukena</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Peringatan Stok Brand Lokal</span>
                 <span class="text-2xl font-black text-rose-600 block">{{ $brandSendiriLowStock->count() }} Varian</span>
                 <span class="text-[11px] text-rose-600 font-semibold mt-1 inline-flex items-center gap-1">
                     <i class="fa-solid fa-bell"></i> Perlu produksi ulang!
@@ -68,7 +68,7 @@
 
     </div>
 
-    <!-- NOTIFIKASI KHUSUS STOK MENIPIS MUKENA BRAND SENDIRI -->
+    <!-- NOTIFIKASI KHUSUS STOK MENIPIS BRAND LOKAL BRAND SENDIRI -->
     <div class="bg-gradient-to-r from-rose-900 via-rose-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
         <div class="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 bg-[radial-gradient(#ffffff_2px,transparent_2px)] [background-size:16px_16px]"></div>
         
@@ -85,7 +85,7 @@
                             </span>
                             <span class="text-xs text-rose-200">Inventori Brand Sendiri</span>
                         </div>
-                        <h2 class="text-xl font-bold text-white mt-1">Notifikasi Stok Menipis Produk Mukena Ailaa Signature</h2>
+                        <h2 class="text-xl font-bold text-white mt-1">Notifikasi Stok Menipis Produk Brand Lokal Ailaa Signature</h2>
                     </div>
                 </div>
 
@@ -100,7 +100,7 @@
                 @if($brandSendiriLowStock->isEmpty())
                     <div class="p-6 rounded-2xl bg-rose-950/40 border border-rose-700/50 text-center">
                         <i class="fa-solid fa-circle-check text-emerald-400 text-2xl mb-2"></i>
-                        <p class="text-xs text-rose-100 font-medium">Seluruh varian mukena dan produk brand sendiri saat ini memiliki stok aman di atas ambang batas produksi.</p>
+                        <p class="text-xs text-rose-100 font-medium">Seluruh varian brand lokal dan produk brand sendiri saat ini memiliki stok aman di atas ambang batas produksi.</p>
                     </div>
                 @else
                     <p class="text-xs text-rose-200 mb-4">
@@ -282,7 +282,7 @@
 
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Catatan Restock</label>
-                <input type="text" name="notes" placeholder="Contoh: Batch jahit mukena selesai 20 pcs" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200">
+                <input type="text" name="notes" placeholder="Contoh: Batch jahit brand lokal selesai 20 pcs" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200">
             </div>
 
             <div class="pt-2 flex items-center justify-end gap-3">
@@ -313,3 +313,4 @@
 </script>
 @endpush
 @endsection
+

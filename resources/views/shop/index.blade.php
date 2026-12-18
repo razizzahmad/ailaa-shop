@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Ailaa Shop - Busana Muslimah & Mukena Eksklusif Brand Lokal')
+@section('title', 'Ailaa Shop - Koleksi Pakaian Brand Lokal Eksklusif')
 
 @section('content')
 <!-- Hero Section -->
@@ -13,21 +13,21 @@
             <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-amber-300">
                     <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-                    <span>Brand Lokal Pilihan Muslimah Modern</span>
+                    <span>Fashion Brand Lokal Pilihan Modern</span>
                 </div>
 
                 <h1 class="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
-                    Keanggunan Ibadah & Busana dalam Sentuhan <span class="text-amber-300 italic">Eksklusif</span>
+                    Gaya Pakaian Brand Lokal dalam Sentuhan <span class="text-amber-300 italic">Eksklusif</span>
                 </h1>
 
                 <p class="text-base sm:text-lg text-sage-100 max-w-2xl leading-relaxed">
-                    Spesialis mukena silk dan katun bordir produksi brand sendiri dengan tekstur jatuh, ekstra lembut, dan sangat adem. Nikmati belanja cepat langsung tanpa harus registrasi akun.
+                    Koleksi pakaian brand lokal produksi sendiri dengan bahan pilihan yang jatuh, ekstra lembut, dan nyaman dipakai sehari-hari. Data alamat & transaksi Anda terlindungi aman melalui akun pembeli.
                 </p>
 
                 <div class="flex flex-col sm:flex-row items-center gap-4 pt-4 justify-center lg:justify-start">
                     <a href="{{ route('shop.catalog', ['brand_sendiri' => 1]) }}" class="w-full sm:w-auto px-8 py-4 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
                         <i class="fa-solid fa-sparkles"></i>
-                        <span>Koleksi Mukena Brand Sendiri</span>
+                        <span>Koleksi Eksklusif Brand Lokal</span>
                     </a>
                     <a href="{{ route('shop.catalog') }}" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold text-sm backdrop-blur-md transition flex items-center justify-center gap-2">
                         <span>Lihat Semua Produk</span>
@@ -42,8 +42,8 @@
                         <div class="text-xs text-sage-200">Produksi Brand Sendiri</div>
                     </div>
                     <div>
-                        <div class="text-amber-300 font-bold text-lg sm:text-xl">Tanpa Akun</div>
-                        <div class="text-xs text-sage-200">Checkout Cepat & Mudah</div>
+                        <div class="text-amber-300 font-bold text-lg sm:text-xl">Data Aman</div>
+                        <div class="text-xs text-sage-200">Alamat & Rekening Terlindungi</div>
                     </div>
                     <div>
                         <div class="text-amber-300 font-bold text-lg sm:text-xl">Stok Akurat</div>
@@ -56,15 +56,15 @@
             <div class="lg:col-span-5 relative">
                 <div class="relative mx-auto max-w-sm lg:max-w-none">
                     <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20 aspect-[4/5]">
-                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80" alt="Mukena Silk Premium Ailaa" class="w-full h-full object-cover">
+                        <img src="{{ asset('storage/products/atasan-wanita-sage-floral.jpg') }}" alt="Atasan Wanita Katun Sage Motif Floral" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
                         <div class="absolute bottom-6 left-6 right-6 text-white">
                             <span class="inline-block px-3 py-1 rounded-full bg-amber-500/90 text-[11px] font-bold uppercase tracking-wider mb-2">Signature Brand</span>
-                            <h3 class="font-serif-luxury text-xl font-bold">Mukena Silk Premium 2-in-1</h3>
-                            <p class="text-xs text-slate-200 mt-1">Bahan Armani Silk mewah dengan sajadah mini & pouch eksklusif.</p>
+                            <h3 class="font-serif-luxury text-xl font-bold">Atasan Wanita Katun Sage Floral</h3>
+                            <p class="text-xs text-slate-200 mt-1">Bahan katun pilihan yang adem & desain floral klasik untuk gaya harian.</p>
                             <div class="mt-3 flex items-center justify-between">
-                                <span class="text-amber-300 font-bold text-lg">Rp 285.000</span>
-                                <a href="{{ route('shop.product', 'mukena-silk-premium-ailaa-2-in-1') }}" class="px-4 py-1.5 rounded-full bg-white text-slate-900 text-xs font-bold hover:bg-sage-100 transition">Beli Sekarang</a>
+                                <span class="text-amber-300 font-bold text-lg">Rp 40.000</span>
+                                <a href="{{ route('shop.product', 'atasan-wanita-katun-sage-motif-floral') }}" class="px-4 py-1.5 rounded-full bg-white text-slate-900 text-xs font-bold hover:bg-sage-100 transition">Beli Sekarang</a>
                             </div>
                         </div>
                     </div>
@@ -93,19 +93,19 @@
     </div>
 </section>
 
-<!-- Featured Section: Mukena Brand Sendiri -->
+<!-- Featured Section: Brand Lokal Brand Sendiri -->
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4">
         <div>
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-2">
                 <i class="fa-solid fa-crown text-amber-600"></i>
-                <span>Eksklusif Koleksi Mukena</span>
+                <span>Eksklusif Koleksi Brand Lokal</span>
             </div>
             <h2 class="font-serif-luxury text-3xl font-bold text-gray-900">Brand Sendiri Ailaa Signature</h2>
             <p class="text-sm text-gray-600 mt-1">Produk rancangan asli Ailaa Shop dengan stok terkelola langsung dari konveksi mandiri.</p>
         </div>
         <a href="{{ route('shop.catalog', ['brand_sendiri' => 1]) }}" class="text-sm font-bold text-sage-700 hover:text-sage-800 flex items-center gap-1 group">
-            <span>Lihat Semua Koleksi Mukena</span>
+            <span>Lihat Semua Koleksi Brand Lokal</span>
             <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
         </a>
     </div>
@@ -203,7 +203,7 @@
     <div class="flex justify-between items-end mb-8">
         <div>
             <h2 class="font-serif-luxury text-3xl font-bold text-gray-900">Koleksi Busana Terbaru</h2>
-            <p class="text-sm text-gray-600 mt-1">Pilihan gamis, tunik, hijab, dan pakaian pria untuk melengkapi busana muslim Anda.</p>
+            <p class="text-sm text-gray-600 mt-1">Pilihan pakaian kasual, formal, dan koleksi terbaru untuk melengkapi gaya harian Anda.</p>
         </div>
         <a href="{{ route('shop.catalog') }}" class="text-sm font-bold text-sage-700 hover:text-sage-800 hidden sm:flex items-center gap-1">
             <span>Lihat Semua Katalog</span>
@@ -259,11 +259,11 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div class="p-6 rounded-2xl bg-[#faf9f6] border border-gray-100">
                 <div class="w-12 h-12 rounded-full bg-sage-100 text-sage-800 flex items-center justify-center mx-auto mb-4 text-xl">
-                    <i class="fa-solid fa-user-slash"></i>
+                    <i class="fa-solid fa-shield-halved"></i>
                 </div>
-                <h3 class="font-bold text-base text-gray-900 mb-1">Guest Checkout Instan</h3>
+                <h3 class="font-bold text-base text-gray-900 mb-1">Akun & Data Terlindungi</h3>
                 <p class="text-xs text-gray-500 leading-relaxed">
-                    Belanja langsung tanpa membebani calon pembeli dengan formulir pendaftaran akun. Cepat, ringkas, dan praktis.
+                    Data alamat pengiriman, nomor rekening, dan riwayat pesanan tersimpan aman di akun pembeli dengan akses berbasis peran.
                 </p>
             </div>
 
@@ -273,7 +273,7 @@
                 </div>
                 <h3 class="font-bold text-base text-gray-900 mb-1">Manajemen Stok Terintegrasi</h3>
                 <p class="text-xs text-gray-500 leading-relaxed">
-                    Stok varian ukuran & warna terhubung otomatis dengan sistem inventori dan langsung memberi peringatan bila stok mukena menipis.
+                    Stok varian ukuran & warna terhubung otomatis dengan sistem inventori dan langsung memberi peringatan bila stok brand lokal menipis.
                 </p>
             </div>
 
@@ -283,10 +283,11 @@
                 </div>
                 <h3 class="font-bold text-base text-gray-900 mb-1">Kualitas Brand Lokal Asli</h3>
                 <p class="text-xs text-gray-500 leading-relaxed">
-                    Material mukena premium (Armani silk, rayon viscose, dan katun bordir mikro) yang awet, jatuh, dan dingin dipakai.
+                    Material brand lokal premium (Armani silk, rayon viscose, dan katun bordir mikro) yang awet, jatuh, dan dingin dipakai.
                 </p>
             </div>
         </div>
     </div>
 </section>
 @endsection
+

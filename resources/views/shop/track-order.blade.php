@@ -77,7 +77,7 @@
                                 <div class="font-bold {{ in_array($order->order_status, ['processing', 'shipped', 'completed']) ? 'text-gray-900' : 'text-gray-400' }}">
                                     Pesanan Dipacking oleh Tim Butik Ailaa
                                 </div>
-                                <div class="text-[11px] text-gray-400">Pengecekan kualitas bahan mukena & jahitan</div>
+                                <div class="text-[11px] text-gray-400">Pengecekan kualitas bahan brand lokal & jahitan</div>
                             </div>
                         </div>
 
@@ -134,7 +134,7 @@
                         <span>Lihat Halaman Invoice Lengkap</span>
                     </a>
 
-                    <a href="https://wa.me/6281234567890?text=Halo%20Admin,%20saya%20mau%20tanya%20status%20pesanan%20{{ $order->order_number }}" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500 transition flex items-center gap-1.5">
+                    <a href="https://wa.me/6282279156932?text=Halo%20Admin,%20saya%20mau%20tanya%20status%20pesanan%20{{ $order->order_number }}" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500 transition flex items-center gap-1.5">
                         <i class="fa-brands fa-whatsapp"></i>
                         <span>Hubungi CS</span>
                     </a>
@@ -156,3 +156,4 @@
 
 </div>
 @endsection
+

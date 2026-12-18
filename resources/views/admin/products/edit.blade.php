@@ -26,7 +26,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Produk Pakaian / Mukena <span class="text-rose-600">*</span></label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Produk Pakaian / Brand Lokal <span class="text-rose-600">*</span></label>
                     <input type="text" name="name" value="{{ old('name', $product->name) }}" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-sage-600 font-semibold text-slate-900">
                 </div>
 
@@ -66,7 +66,7 @@
                         <input type="checkbox" name="is_brand_sendiri" value="1" {{ old('is_brand_sendiri', $product->is_brand_sendiri) ? 'checked' : '' }} class="rounded text-amber-600 focus:ring-amber-500 w-4 h-4">
                         <div>
                             <span class="text-xs font-bold text-amber-900 block">Produk Brand Sendiri Ailaa</span>
-                            <span class="text-[10px] text-amber-700 block">Aktifkan peringatan prioritas produksi ulang mukena di dashboard.</span>
+                            <span class="text-[10px] text-amber-700 block">Aktifkan peringatan prioritas produksi ulang brand lokal di dashboard.</span>
                         </div>
                     </label>
                 </div>
@@ -75,14 +75,14 @@
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Foto Produk Saat Ini</label>
                 <div class="flex items-center gap-4 mb-3">
-                    <img src="{{ $product->image }}" class="w-16 h-20 object-cover rounded-xl border border-slate-200 bg-slate-50">
+                    <img id="imagePreview" src="{{ $product->image }}" alt="{{ $product->name }}" class="w-16 h-20 object-cover rounded-xl border border-slate-200 bg-slate-50">
                     <div class="text-xs text-slate-500">
                         Unggah file baru atau masukkan URL baru untuk mengganti gambar produk di atas.
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input type="file" name="image" accept="image/*" class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sage-50 file:text-sage-700 hover:file:bg-sage-100 cursor-pointer">
-                    <input type="url" name="image_url" value="{{ old('image_url') }}" placeholder="Atau tempel URL gambar baru..." class="w-full text-xs px-3.5 py-2 rounded-xl border border-slate-200">
+                    <input type="file" id="imageInput" name="image" accept="image/*" class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sage-50 file:text-sage-700 hover:file:bg-sage-100 cursor-pointer">
+                    <input type="url" id="imageUrlInput" name="image_url" value="{{ old('image_url') }}" placeholder="Atau tempel URL gambar baru..." class="w-full text-xs px-3.5 py-2 rounded-xl border border-slate-200">
                 </div>
             </div>
 
@@ -152,4 +152,33 @@
     </form>
 
 </div>
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const imageInput = document.getElementById('imageInput');
+        const imageUrlInput = document.getElementById('imageUrlInput');
+        const imagePreview = document.getElementById('imagePreview');
+
+        if (imageInput && imagePreview) {
+            imageInput.addEventListener('change', function (e) {
+                const file = e.target.files[0];
+                if (file) {
+                    imagePreview.src = URL.createObjectURL(file);
+                }
+            });
+        }
+
+        if (imageUrlInput && imagePreview) {
+            imageUrlInput.addEventListener('input', function (e) {
+                const url = e.target.value.trim();
+                if (url.startsWith('http://') || url.startsWith('https://')) {
+                    imagePreview.src = url;
+                }
+            });
+        }
+    });
+</script>
+@endpush
 @endsection
+

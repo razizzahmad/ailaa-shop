@@ -27,11 +27,11 @@
             </div>
             <h2 class="font-serif-luxury text-2xl font-bold text-gray-900 mb-2">Keranjang Belanja Masih Kosong</h2>
             <p class="text-xs text-gray-500 max-w-md mx-auto mb-6 leading-relaxed">
-                Anda belum memilih produk pakaian atau mukena. Silakan telusuri koleksi kami dan masukkan pilihan varian yang Anda sukai.
+                Anda belum memilih produk pakaian atau brand lokal. Silakan telusuri koleksi kami dan masukkan pilihan varian yang Anda sukai.
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a href="{{ route('shop.catalog', ['brand_sendiri' => 1]) }}" class="px-6 py-3 rounded-full bg-amber-400 text-slate-950 font-bold text-xs shadow-md hover:bg-amber-300 transition">
-                    🌟 Lihat Mukena Brand Sendiri
+                    🌟 Lihat Koleksi Brand Lokal
                 </a>
                 <a href="{{ route('shop.catalog') }}" class="px-6 py-3 rounded-full bg-sage-700 text-white font-semibold text-xs hover:bg-sage-800 transition">
                     Semua Katalog Pakaian
@@ -150,7 +150,7 @@
 
                     <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/60 text-[11px] text-amber-900 flex items-start gap-2">
                         <i class="fa-solid fa-circle-check text-amber-600 mt-0.5"></i>
-                        <span><strong>Guest Shopping Aktif:</strong> Anda tidak perlu mendaftar akun atau mengingat kata sandi untuk menyelesaikan pesanan ini.</span>
+                        <span><strong>Proteksi Akun Pembeli:</strong> Masuk atau daftar akun saat checkout agar alamat pengiriman dan nomor rekening Anda tersimpan aman.</span>
                     </div>
 
                     <a href="{{ route('shop.catalog') }}" class="block text-center text-xs font-semibold text-sage-700 hover:underline">
@@ -163,3 +163,4 @@
     @endif
 </div>
 @endsection
+

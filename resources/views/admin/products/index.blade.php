@@ -2,7 +2,7 @@
 
 @section('title', 'Kelola Produk')
 @section('page_title', 'Katalog Produk & Varian')
-@section('page_subtitle', 'Daftar seluruh pakaian, mukena brand sendiri, dan varian ukuran/warna')
+@section('page_subtitle', 'Daftar seluruh pakaian, produk brand lokal, dan varian ukuran/warna')
 
 @section('content')
 <div class="space-y-6">
@@ -143,3 +143,4 @@
 
 </div>
 @endsection
+

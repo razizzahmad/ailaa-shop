@@ -11,15 +11,19 @@ use Illuminate\View\View;
 class AuthController extends Controller
 {
     /**
-     * Show admin login form.
+     * Redirect legacy admin login URL to unified login page.
      */
     public function showLoginForm(): View|RedirectResponse
     {
         if (Auth::check()) {
-            return redirect()->route('admin.dashboard');
+            if (Auth::user()->isAdmin()) {
+                return redirect()->route('admin.dashboard');
+            }
+
+            return redirect()->route('shop.home');
         }
 
-        return view('admin.auth.login');
+        return redirect()->route('login');
     }
 
     /**
@@ -54,6 +58,7 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('admin.login')->with('success', 'Anda telah berhasil keluar sistem.');
+        return redirect()->route('shop.home')->with('success', 'Anda telah berhasil keluar sistem.');
     }
 }
+

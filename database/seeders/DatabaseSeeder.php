@@ -44,39 +44,39 @@ class DatabaseSeeder extends Seeder
         // 2. Categories
         $categoriesData = [
             [
-                'name' => 'Mukena Brand Sendiri',
-                'slug' => 'mukena-brand-sendiri',
-                'description' => 'Koleksi mukena eksklusif produksi brand Ailaa Shop dengan bahan premium dan jahitan rapi.',
+                'name' => 'Atasan Wanita',
+                'slug' => 'atasan-wanita',
+                'description' => 'Koleksi atasan dan blouse wanita berbahan katun lembut dengan desain manis untuk gaya harian.',
                 'icon' => 'sparkles',
-                'image' => 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80',
+                'image' => '/storage/products/atasan-wanita-sage-floral.jpg',
             ],
             [
-                'name' => 'Gamis & Abaya',
-                'slug' => 'gamis-dan-abaya',
-                'description' => 'Busana muslimah anggun, flowy, adem dan wudhu friendly untuk acara formal maupun santai.',
+                'name' => 'Blazer & Outer',
+                'slug' => 'blazer-dan-outer',
+                'description' => 'Blazer wanita berpotongan rapi dan elegan untuk tampilan kantor, formal, maupun semi-formal.',
                 'icon' => 'sparkles',
-                'image' => 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80',
+                'image' => '/storage/products/blazer-wanita-navy-tailored.jpg',
             ],
             [
-                'name' => 'Tunik & Blouse',
-                'slug' => 'tunik-dan-blouse',
-                'description' => 'Atasan modern dan modest yang nyaman dipadukan untuk aktivitas sehari-hari dan kerja.',
+                'name' => 'Kaos Tie Dye & Casual',
+                'slug' => 'kaos-tie-dye-casual',
+                'description' => 'Kaos tie dye penuh warna dan outfit kasual unisex yang nyaman untuk hangout dan aktivitas santai.',
                 'icon' => 'shirt',
-                'image' => 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=600&q=80',
+                'image' => '/storage/products/kaos-tie-dye-pastel-ocean.jpg',
             ],
             [
-                'name' => 'Hijab & Pashmina',
-                'slug' => 'hijab-dan-pashmina',
-                'description' => 'Hijab segi empat dan pashmina ceruty premium, mudah dibentuk, tidak panas, dan warna earth tone.',
-                'icon' => 'sun',
-                'image' => 'https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=600&q=80',
-            ],
-            [
-                'name' => 'Busana Pria / Koko',
-                'slug' => 'busana-pria-koko',
-                'description' => 'Baju koko modern, kurta katun madinah berkualitas untuk ibadah dan hari raya.',
+                'name' => 'Kemeja Pria',
+                'slug' => 'kemeja-pria',
+                'description' => 'Kemeja pria berbahan katun ringan dan adem dengan potongan rapi untuk kerja santai hingga akhir pekan.',
                 'icon' => 'user',
-                'image' => 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80',
+                'image' => '/storage/products/kemeja-pria-katun-mint.jpg',
+            ],
+            [
+                'name' => 'Koleksi Pilihan Ailaa',
+                'slug' => 'koleksi-pilihan-ailaa',
+                'description' => 'Kurasi fashion pilihan terbaik dari Ailaa Shop dengan kualitas bahan unggulan dan harga terjangkau.',
+                'icon' => 'sun',
+                'image' => '/storage/products/atasan-katun-floral-hitam.jpg',
             ],
         ];
 
@@ -87,162 +87,143 @@ class DatabaseSeeder extends Seeder
 
         // 3. Products & Variants
         $productsData = [
-            // PRODUCT 1: Mukena Silk Premium 2-in-1 (Brand Sendiri)
+            // PRODUCT 1: Atasan Wanita Katun Sage Motif Floral
             [
-                'category_id' => $categories['mukena-brand-sendiri']->id,
-                'name' => 'Mukena Silk Premium Ailaa 2-in-1',
-                'slug' => 'mukena-silk-premium-ailaa-2-in-1',
-                'sku' => 'AIL-MKN-01',
-                'description' => 'Mukena 2-in-1 eksklusif signature Ailaa Shop berbahan Armani Silk premium yang jatuh, berkilau mewah lembut, dan sangat adem. Dilengkapi resleting di bagian leher untuk dipakai dengan atau tanpa tudung. Termasuk pouch mewah dan sajadah mini.',
-                'price' => 285000,
-                'cost_price' => 165000,
-                'image' => 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80',
+                'category_id' => $categories['atasan-wanita']->id,
+                'name' => 'Atasan Wanita Katun Sage Motif Floral',
+                'slug' => 'atasan-wanita-katun-sage-motif-floral',
+                'sku' => 'AIL-ATS-02',
+                'description' => "Tampil segar, feminin, dan nyaman seharian dengan Atasan Wanita Katun Sage Motif Floral dari Ailaa Shop! Didesain dengan lengan pendek puff yang manis serta motif bunga mini yang elegan di atas warna hijau sage lembut. Bahan katun pilihan yang adem dan ringan membuatnya pas dipadukan dengan celana kain, jeans, maupun rok favorit Anda.\n\nDetail Ukuran (All Size):\n• Lingkar Dada (LD): 100 cm\n• Panjang Badan (PB): 60 cm\n• Bahan: Katun halus & adem",
+                'price' => 40000,
+                'cost_price' => 24000,
+                'image' => '/storage/products/atasan-wanita-sage-floral.jpg',
                 'is_brand_sendiri' => true,
                 'min_stock_alert' => 6,
                 'variants' => [
-                    ['size' => 'All Size', 'color' => 'Sage Green', 'color_hex' => '#9caf88', 'price_adjustment' => 0, 'stock' => 3], // LOW STOCK ALERT!
-                    ['size' => 'All Size', 'color' => 'Dusty Pink', 'color_hex' => '#dca1a1', 'price_adjustment' => 0, 'stock' => 14],
-                    ['size' => 'All Size', 'color' => 'Broken White', 'color_hex' => '#f3eee3', 'price_adjustment' => 0, 'stock' => 2], // CRITICAL STOCK ALERT!
-                    ['size' => 'All Size', 'color' => 'Mocca Nude', 'color_hex' => '#bca28b', 'price_adjustment' => 0, 'stock' => 8],
+                    ['size' => 'All Size (LD 100 / PB 60)', 'color' => 'Sage Floral', 'color_hex' => '#9caf88', 'price_adjustment' => 0, 'stock' => 4],
+                    ['size' => 'All Size (LD 100 / PB 60)', 'color' => 'Cream Floral', 'color_hex' => '#f3eee3', 'price_adjustment' => 0, 'stock' => 12],
                 ],
             ],
 
-            // PRODUCT 2: Mukena Rayon Renda Malika (Brand Sendiri)
+            // PRODUCT 2: Blazer Wanita Navy Tailored Minimalis
             [
-                'category_id' => $categories['mukena-brand-sendiri']->id,
-                'name' => 'Mukena Rayon Renda Malika Ailaa',
-                'slug' => 'mukena-rayon-renda-malika-ailaa',
-                'sku' => 'AIL-MKN-02',
-                'description' => 'Mukena harian favorit brand Ailaa Shop berbahan Rayon Viscose Grade A yang ekstra adem dan lembut di kulit. Dikelilingi aksen renda rajut katun import yang manis. Ukuran jumbo nyaman tidak mudah tersingkap saat sujud.',
-                'price' => 195000,
-                'cost_price' => 110000,
-                'image' => 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80',
-                'is_brand_sendiri' => true,
-                'min_stock_alert' => 8,
-                'variants' => [
-                    ['size' => 'Jumbo', 'color' => 'Hitam Jetblack', 'color_hex' => '#1a1a1a', 'price_adjustment' => 10000, 'stock' => 4], // LOW STOCK ALERT!
-                    ['size' => 'Jumbo', 'color' => 'Navy Blue', 'color_hex' => '#1f2937', 'price_adjustment' => 10000, 'stock' => 12],
-                    ['size' => 'Standard', 'color' => 'Lilac Pastel', 'color_hex' => '#c4b5fd', 'price_adjustment' => 0, 'stock' => 16],
-                    ['size' => 'Standard', 'color' => 'Emerald Green', 'color_hex' => '#065f46', 'price_adjustment' => 0, 'stock' => 1], // CRITICAL!
-                ],
-            ],
-
-            // PRODUCT 3: Mukena Katun Bordir Tasikmalaya (Brand Sendiri)
-            [
-                'category_id' => $categories['mukena-brand-sendiri']->id,
-                'name' => 'Mukena Katun Bordir Tasik Signature Ailaa',
-                'slug' => 'mukena-katun-bordir-tasik-signature-ailaa',
-                'sku' => 'AIL-MKN-03',
-                'description' => 'Mukena mewah klasik dengan bordir manual khas Tasikmalaya yang padat dan rapi. Menggunakan bahan katun mikro premium yang awet, tidak menerawang, dan adem dipakai ibadah khusyuk.',
-                'price' => 240000,
-                'cost_price' => 140000,
-                'image' => 'https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=800&q=80',
+                'category_id' => $categories['blazer-dan-outer']->id,
+                'name' => 'Blazer Wanita Navy Tailored Minimalis',
+                'slug' => 'blazer-wanita-navy-tailored-minimalis',
+                'sku' => 'AIL-BLZ-02',
+                'description' => "Lengkapi tampilan profesional dan berkelas Anda dengan Blazer Wanita Navy Tailored Minimalis koleksi Ailaa Shop! Hadir dengan kerah lapel tegas, dua kancing senada, serta potongan ramping yang memberi siluet rapi dan percaya diri. Cocok untuk rapat kantor, wawancara kerja, seminar, maupun gaya smart-casual.\n\nDetail Ukuran:\n• Lingkar Dada (LD): 86 cm\n• Panjang Badan (PB): 58 cm\n• Warna: Deep Navy Blue",
+                'price' => 90000,
+                'cost_price' => 58000,
+                'image' => '/storage/products/blazer-wanita-navy-tailored.jpg',
                 'is_brand_sendiri' => true,
                 'min_stock_alert' => 5,
                 'variants' => [
-                    ['size' => 'All Size', 'color' => 'Pure White', 'color_hex' => '#ffffff', 'price_adjustment' => 0, 'stock' => 5], // REACHED MIN!
-                    ['size' => 'All Size', 'color' => 'Soft Taupe', 'color_hex' => '#9e8979', 'price_adjustment' => 0, 'stock' => 11],
-                    ['size' => 'Jumbo', 'color' => 'Pure White', 'color_hex' => '#ffffff', 'price_adjustment' => 15000, 'stock' => 3], // LOW!
+                    ['size' => 'Fit S-M (LD 86 / PB 58)', 'color' => 'Deep Navy', 'color_hex' => '#1e3a5f', 'price_adjustment' => 0, 'stock' => 3],
+                    ['size' => 'Fit S-M (LD 86 / PB 58)', 'color' => 'Jet Black', 'color_hex' => '#18181b', 'price_adjustment' => 0, 'stock' => 10],
                 ],
             ],
 
-            // PRODUCT 4: Gamis Twill Shimmer Luxury
+            // PRODUCT 3: Kaos Tie Dye Pastel Ocean Unisex
             [
-                'category_id' => $categories['gamis-dan-abaya']->id,
-                'name' => 'Gamis Twill Shimmer Luxury Ailaa',
-                'slug' => 'gamis-twill-shimmer-luxury-ailaa',
-                'sku' => 'AIL-GMS-01',
-                'description' => 'Dress gamis anggun dengan kilau mewah bahan shimmer twill. Tali pinggang serut yang bisa disesuaikan, resleting depan (busui friendly) dan manset kancing wudhu friendly.',
-                'price' => 260000,
-                'cost_price' => 155000,
-                'image' => 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80',
+                'category_id' => $categories['kaos-tie-dye-casual']->id,
+                'name' => 'Kaos Tie Dye Pastel Ocean Unisex',
+                'slug' => 'kaos-tie-dye-pastel-ocean-unisex',
+                'sku' => 'AIL-KTD-02',
+                'description' => "Gaya kasual yang cerah namun tetap lembut dengan Kaos Tie Dye Pastel Ocean Unisex dari Ailaa Shop! Menggabungkan gradasi warna sky blue, lavender lilac, dan mint yang estetik dalam pola spiral modern. Bahan kaos katun yang sejuk dan potongan santai membuatnya nyaman dipakai untuk jalan-jalan, nongkrong, atau bersantai di rumah.\n\nDetail Ukuran:\n• Lingkar Dada (LD): 94 cm\n• Panjang Badan (PB): 74 cm\n• Gaya: Unisex Pastel Tie Dye",
+                'price' => 80000,
+                'cost_price' => 48000,
+                'image' => '/storage/products/kaos-tie-dye-pastel-ocean.jpg',
+                'is_brand_sendiri' => true,
+                'min_stock_alert' => 5,
+                'variants' => [
+                    ['size' => 'All Size (LD 94 / PB 74)', 'color' => 'Pastel Ocean Swirl', 'color_hex' => '#93c5fd', 'price_adjustment' => 0, 'stock' => 5],
+                    ['size' => 'All Size (LD 94 / PB 74)', 'color' => 'Lilac Mint Swirl', 'color_hex' => '#c4b5fd', 'price_adjustment' => 0, 'stock' => 11],
+                ],
+            ],
+
+            // PRODUCT 4: Kemeja Pria Katun Sky Blue Lengan Pendek
+            [
+                'category_id' => $categories['kemeja-pria']->id,
+                'name' => 'Kemeja Pria Katun Sky Blue Lengan Pendek',
+                'slug' => 'kemeja-pria-katun-sky-blue-lengan-pendek',
+                'sku' => 'AIL-KMJ-02',
+                'description' => "Tampil bersih, rapi, dan maskulin dengan Kemeja Pria Katun Sky Blue Lengan Pendek dari Ailaa Shop! Terbuat dari katun pilihan yang breathable dan tidak mudah gerah dengan warna biru langit lembut yang cocok untuk berbagai kesempatan. Dilengkapi saku dada depan, ideal untuk kerja kasual, kuliah, hingga acara keluarga.\n\nDetail Ukuran:\n• Lingkar Dada (LD): 102 cm\n• Panjang Badan (PB): 72 cm\n• Bahan: Katun lembut & adem",
+                'price' => 55000,
+                'cost_price' => 33000,
+                'image' => '/storage/products/kemeja-pria-katun-sky.jpg',
                 'is_brand_sendiri' => true,
                 'min_stock_alert' => 6,
                 'variants' => [
-                    ['size' => 'M', 'color' => 'Terracotta', 'color_hex' => '#c2410c', 'price_adjustment' => 0, 'stock' => 7],
-                    ['size' => 'L', 'color' => 'Terracotta', 'color_hex' => '#c2410c', 'price_adjustment' => 0, 'stock' => 9],
-                    ['size' => 'XL', 'color' => 'Terracotta', 'color_hex' => '#c2410c', 'price_adjustment' => 10000, 'stock' => 2], // LOW!
-                    ['size' => 'M', 'color' => 'Olive Forest', 'color_hex' => '#3f6212', 'price_adjustment' => 0, 'stock' => 8],
-                    ['size' => 'L', 'color' => 'Olive Forest', 'color_hex' => '#3f6212', 'price_adjustment' => 0, 'stock' => 6],
+                    ['size' => 'All Size (LD 102 / PB 72)', 'color' => 'Sky Blue Stripe', 'color_hex' => '#bae6fd', 'price_adjustment' => 0, 'stock' => 9],
+                    ['size' => 'All Size (LD 102 / PB 72)', 'color' => 'Ice White', 'color_hex' => '#f8fafc', 'price_adjustment' => 0, 'stock' => 4],
                 ],
             ],
 
-            // PRODUCT 5: Abaya Crinkle Basic Jetblack
+            // PRODUCT 5: Blazer Wanita Putih Brokat Elegan
             [
-                'category_id' => $categories['gamis-dan-abaya']->id,
-                'name' => 'Abaya Crinkle Basic Saudi',
-                'slug' => 'abaya-crinkle-basic-saudi',
-                'sku' => 'AIL-GMS-02',
-                'description' => 'Abaya polos cutting batwing yang longgar dan anggun khas Saudi. Bahan crinkle airflow ironless, tidak perlu disetrika, langsung rapi dan adem.',
-                'price' => 180000,
-                'cost_price' => 105000,
-                'image' => 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=800&q=80',
-                'is_brand_sendiri' => false,
+                'category_id' => $categories['blazer-dan-outer']->id,
+                'name' => 'Blazer Wanita Putih Brokat Elegan',
+                'slug' => 'blazer-wanita-putih-brokat-elegan',
+                'sku' => 'AIL-BLZ-01',
+                'description' => "Tampil berkelas, rapi, dan memukau dengan Blazer Wanita Putih Brokat Elegan koleksi Ailaa Shop! Didesain dengan potongan tailored slim-fit yang mempertegas siluet tubuh, dilengkapi detail panel lace brokat mewah di kedua sisi depan serta satu kancing eksklusif. Sangat cocok untuk acara formal, kantor, presentasi, hingga semi-formal dinner.\n\nDetail Ukuran:\n• Lingkar Dada (LD): 80 cm\n• Panjang Badan (PB): 55 cm\n• Warna: Broken White / Ivory Lace",
+                'price' => 85000,
+                'cost_price' => 55000,
+                'image' => '/storage/products/blazer-wanita-putih-lace.jpg',
+                'is_brand_sendiri' => true,
                 'min_stock_alert' => 5,
                 'variants' => [
-                    ['size' => 'All Size', 'color' => 'Hitam Pekat', 'color_hex' => '#111827', 'price_adjustment' => 0, 'stock' => 20],
-                    ['size' => 'All Size', 'color' => 'Charcoal Grey', 'color_hex' => '#374151', 'price_adjustment' => 0, 'stock' => 15],
+                    ['size' => 'Fit S (LD 80 / PB 55)', 'color' => 'Ivory White Lace', 'color_hex' => '#f8f5ef', 'price_adjustment' => 0, 'stock' => 8],
                 ],
             ],
 
-            // PRODUCT 6: Tunik Toyobo A-Line
+            // PRODUCT 6: Atasan Wanita Katun Motif Floral Hitam Putih
             [
-                'category_id' => $categories['tunik-dan-blouse']->id,
-                'name' => 'Tunik Katun Toyobo Fodu A-Line',
-                'slug' => 'tunik-katun-toyobo-fodu-a-line',
-                'sku' => 'AIL-TNK-01',
-                'description' => 'Tunik kerja & kuliah casual dengan potongan A-line yang menyamarkan lekuk tubuh. Bahan Toyobo Fodu import yang halus, tebal namun dingin dan menyerap keringat.',
-                'price' => 145000,
-                'cost_price' => 85000,
-                'image' => 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80',
-                'is_brand_sendiri' => false,
-                'min_stock_alert' => 5,
-                'variants' => [
-                    ['size' => 'M', 'color' => 'Denim Blue', 'color_hex' => '#2563eb', 'price_adjustment' => 0, 'stock' => 10],
-                    ['size' => 'L', 'color' => 'Denim Blue', 'color_hex' => '#2563eb', 'price_adjustment' => 0, 'stock' => 8],
-                    ['size' => 'M', 'color' => 'Warm Choco', 'color_hex' => '#78350f', 'price_adjustment' => 0, 'stock' => 12],
-                    ['size' => 'L', 'color' => 'Warm Choco', 'color_hex' => '#78350f', 'price_adjustment' => 0, 'stock' => 5],
-                ],
-            ],
-
-            // PRODUCT 7: Pashmina Ceruty Baby Doll
-            [
-                'category_id' => $categories['hijab-dan-pashmina']->id,
-                'name' => 'Pashmina Ceruty Baby Doll Premium',
-                'slug' => 'pashmina-ceruty-baby-doll-premium',
-                'sku' => 'AIL-HJB-01',
-                'description' => 'Pashmina bertekstur pasir lembut, jahitan tepi kelim rapi (bukan neci). Mudah diatur dan tegak di dahi, cocok untuk gaya hijab kasual hingga kondangan.',
-                'price' => 45000,
+                'category_id' => $categories['atasan-wanita']->id,
+                'name' => 'Atasan Wanita Katun Motif Floral Hitam Putih',
+                'slug' => 'atasan-wanita-katun-motif-floral-hitam-putih',
+                'sku' => 'AIL-ATS-01',
+                'description' => "Tampil manis, kasual, dan effortless setiap hari dengan Atasan Wanita Katun Motif Floral Hitam Putih dari Ailaa Shop! Didesain dengan motif bunga kecil klasik yang tak lekang oleh waktu serta potongan lengan puff yang memberi kesan feminin dan rapi. Menggunakan bahan katun pilihan yang ringan, adem, dan menyerap keringat—sangat nyaman dipadukan dengan celana jeans, kulot, maupun rok favorit Anda untuk kuliah, hangout, hingga aktivitas harian.\n\nDetail Ukuran (All Size):\n• Lingkar Dada (LD): 100 cm\n• Panjang Badan (PB): 60 cm\n• Bahan: Katun lembut & nyaman dipakai",
+                'price' => 35000,
                 'cost_price' => 22000,
-                'image' => 'https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=800&q=80',
-                'is_brand_sendiri' => false,
-                'min_stock_alert' => 10,
+                'image' => '/storage/products/atasan-katun-floral-hitam.jpg',
+                'is_brand_sendiri' => true,
+                'min_stock_alert' => 5,
                 'variants' => [
-                    ['size' => '175x75 cm', 'color' => 'Sage Green', 'color_hex' => '#9caf88', 'price_adjustment' => 0, 'stock' => 25],
-                    ['size' => '175x75 cm', 'color' => 'Mocca Nude', 'color_hex' => '#bca28b', 'price_adjustment' => 0, 'stock' => 30],
-                    ['size' => '175x75 cm', 'color' => 'Hitam', 'color_hex' => '#18181b', 'price_adjustment' => 0, 'stock' => 40],
-                    ['size' => '175x75 cm', 'color' => 'Dusty Rose', 'color_hex' => '#f43f5e', 'price_adjustment' => 0, 'stock' => 18],
+                    ['size' => 'All Size (LD 100 / PB 60)', 'color' => 'Hitam Floral', 'color_hex' => '#18181b', 'price_adjustment' => 0, 'stock' => 12],
                 ],
             ],
 
-            // PRODUCT 8: Koko Kurta Katun Madinah
+            // PRODUCT 7: Kaos Tie Dye Rainbow Retro Unisex
             [
-                'category_id' => $categories['busana-pria-koko']->id,
-                'name' => 'Koko Kurta Pria Katun Madinah',
-                'slug' => 'koko-kurta-pria-katun-madinah',
-                'sku' => 'AIL-KKO-01',
-                'description' => 'Baju koko kurta pria berkerah shanghai dengan serat kain two-tone khas katun Madinah. Adem, tidak mudah kusut, dan potongan slim-regular yang gagah.',
-                'price' => 165000,
-                'cost_price' => 95000,
-                'image' => 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80',
+                'category_id' => $categories['kaos-tie-dye-casual']->id,
+                'name' => 'Kaos Tie Dye Rainbow Retro Unisex',
+                'slug' => 'kaos-tie-dye-rainbow-retro-unisex',
+                'sku' => 'AIL-KTD-01',
+                'description' => "Bawa energi penuh warna ke gaya kasual Anda dengan Kaos Tie Dye Rainbow Retro dari Ailaa Shop! Hadir dengan perpaduan warna pelangi spiral yang vibrant dan sentuhan grafis vintage di bagian dada. Potongan panjang yang santai dan bahan kaos yang lembut membuatnya super nyaman untuk hangout, liburan, maupun outfit harian yang standout.\n\nDetail Ukuran:\n• Lingkar Dada (LD): 90 cm\n• Panjang Badan (PB): 75 cm\n• Gaya: Casual Streetwear / Retro Tie Dye",
+                'price' => 85000,
+                'cost_price' => 52000,
+                'image' => '/storage/products/kaos-tie-dye-rainbow.jpg',
                 'is_brand_sendiri' => false,
                 'min_stock_alert' => 5,
                 'variants' => [
-                    ['size' => 'M', 'color' => 'Putih Bersih', 'color_hex' => '#ffffff', 'price_adjustment' => 0, 'stock' => 12],
-                    ['size' => 'L', 'color' => 'Putih Bersih', 'color_hex' => '#ffffff', 'price_adjustment' => 0, 'stock' => 15],
-                    ['size' => 'XL', 'color' => 'Putih Bersih', 'color_hex' => '#ffffff', 'price_adjustment' => 5000, 'stock' => 6],
-                    ['size' => 'M', 'color' => 'Sage Grey', 'color_hex' => '#6b7280', 'price_adjustment' => 0, 'stock' => 9],
-                    ['size' => 'L', 'color' => 'Sage Grey', 'color_hex' => '#6b7280', 'price_adjustment' => 0, 'stock' => 7],
+                    ['size' => 'All Size (LD 90 / PB 75)', 'color' => 'Rainbow Tie Dye', 'color_hex' => '#f97316', 'price_adjustment' => 0, 'stock' => 10],
+                ],
+            ],
+
+            // PRODUCT 8: Kemeja Pria Katun Salur Mint Lengan Pendek
+            [
+                'category_id' => $categories['kemeja-pria']->id,
+                'name' => 'Kemeja Pria Katun Salur Mint Lengan Pendek',
+                'slug' => 'kemeja-pria-katun-salur-mint-lengan-pendek',
+                'sku' => 'AIL-KMJ-01',
+                'description' => "Simpel, bersih, dan selalu rapi dengan Kemeja Pria Katun Salur Mint Lengan Pendek dari Ailaa Shop! Terbuat dari bahan katun ringan yang adem dan menyerap keringat dengan motif garis tipis warna hijau mint lembut yang memberi kesan segar. Dilengkapi saku dada fungsional, pas dipakai untuk kerja santai, kuliah, maupun jalan-jalan akhir pekan.\n\nDetail Ukuran:\n• Lingkar Dada (LD): 100 cm\n• Panjang Badan (PB): 70 cm\n• Bahan: Katun ringan & adem",
+                'price' => 50000,
+                'cost_price' => 30000,
+                'image' => '/storage/products/kemeja-pria-katun-mint.jpg',
+                'is_brand_sendiri' => true,
+                'min_stock_alert' => 5,
+                'variants' => [
+                    ['size' => 'All Size (LD 100 / PB 70)', 'color' => 'Soft Mint Stripe', 'color_hex' => '#d1fae5', 'price_adjustment' => 0, 'stock' => 14],
                 ],
             ],
         ];
@@ -432,28 +413,77 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        // 5. Sample System Usability Scale (SUS) Responses
+        // 5. Sample System Usability Scale (SUS) Responses (10 Varied Respondents)
         $sampleSus = [
             [
-                'respondent_name' => 'Fathia Azzahra (Calon Pembeli)',
+                'respondent_name' => 'Fathia Azzahra (Pembeli)',
                 'respondent_role' => 'Pembeli',
-                'q1' => 5, 'q2' => 1, 'q3' => 5, 'q4' => 1, 'q5' => 5,
-                'q6' => 1, 'q7' => 5, 'q8' => 1, 'q9' => 5, 'q10' => 1,
-                'comments' => 'Alur belanja tanpa harus login sangat praktis dan cepat! Pilihan ukuran dan warna mukena jelas beserta ketersediaan stoknya.',
+                'q1' => 5, 'q2' => 2, 'q3' => 5, 'q4' => 1, 'q5' => 5,
+                'q6' => 2, 'q7' => 4, 'q8' => 1, 'q9' => 4, 'q10' => 2,
+                'comments' => 'Registrasi dan login akun pembeli sangat mudah, alamat pengiriman dan nomor rekening tersimpan aman sehingga checkout berikutnya jadi lebih cepat.',
             ],
             [
                 'respondent_name' => 'Bambang Irawan (Admin Inventori)',
                 'respondent_role' => 'Admin',
                 'q1' => 4, 'q2' => 2, 'q3' => 5, 'q4' => 1, 'q5' => 4,
                 'q6' => 1, 'q7' => 4, 'q8' => 2, 'q9' => 4, 'q10' => 1,
-                'comments' => 'Fitur notifikasi stok menipis pada mukena brand sendiri sangat membantu merencanakan produksi ulang bahan kain tepat waktu.',
+                'comments' => 'Login admin langsung diarahkan ke Dashboard Portal Admin tanpa login ulang, notifikasi stok menipis produk brand lokal sangat membantu restock.',
             ],
             [
                 'respondent_name' => 'Anisa Maharani (Penguji Sistem)',
                 'respondent_role' => 'Penguji',
                 'q1' => 5, 'q2' => 1, 'q3' => 4, 'q4' => 2, 'q5' => 5,
                 'q6' => 1, 'q7' => 5, 'q8' => 1, 'q9' => 4, 'q10' => 1,
-                'comments' => 'Tampilan antarmuka estetik, responsif di HP, dan pengurangan stok otomatis berfungsi akurat.',
+                'comments' => 'Tampilan antarmuka rapi dan responsif. Pengurangan stok otomatis saat checkout dan proteksi halaman admin dari akun customer bekerja akurat.',
+            ],
+            [
+                'respondent_name' => 'Rizky Pratama (Pembeli)',
+                'respondent_role' => 'Pembeli',
+                'q1' => 4, 'q2' => 2, 'q3' => 4, 'q4' => 2, 'q5' => 4,
+                'q6' => 2, 'q7' => 4, 'q8' => 2, 'q9' => 5, 'q10' => 2,
+                'comments' => 'Katalog pakaian brand lokal mudah dicari dan detail ukurannya jelas. Perlu daftar akun dulu sebelum checkout, tapi sangat baik untuk keamanan data alamat.',
+            ],
+            [
+                'respondent_name' => 'Nadia Putri Lestari (Pembeli)',
+                'respondent_role' => 'Pembeli',
+                'q1' => 4, 'q2' => 2, 'q3' => 5, 'q4' => 2, 'q5' => 5,
+                'q6' => 2, 'q7' => 4, 'q8' => 1, 'q9' => 4, 'q10' => 2,
+                'comments' => 'Fitur simpan profil alamat dan rekening di halaman Akun Saya sangat membantu, riwayat pesanan juga bisa langsung dicek kembali kapan saja.',
+            ],
+            [
+                'respondent_name' => 'Dedi Kurniawan (Admin Toko)',
+                'respondent_role' => 'Admin',
+                'q1' => 5, 'q2' => 1, 'q3' => 5, 'q4' => 2, 'q5' => 5,
+                'q6' => 1, 'q7' => 4, 'q8' => 2, 'q9' => 4, 'q10' => 1,
+                'comments' => 'Pengelolaan produk, upload foto baru, verifikasi bukti pembayaran, hingga cetak invoice semuanya terintegrasi rapi dalam satu portal admin.',
+            ],
+            [
+                'respondent_name' => 'Salsa Nabila (Pembeli)',
+                'respondent_role' => 'Pembeli',
+                'q1' => 4, 'q2' => 3, 'q3' => 4, 'q4' => 2, 'q5' => 4,
+                'q6' => 2, 'q7' => 4, 'q8' => 2, 'q9' => 4, 'q10' => 2,
+                'comments' => 'Alur belanja dari pilih produk, login, keranjang, sampai upload bukti transfer cukup jelas. Mungkin ke depan bisa ditambah filter rentang harga.',
+            ],
+            [
+                'respondent_name' => 'Hendra Wijaya (Penguji Sistem)',
+                'respondent_role' => 'Penguji',
+                'q1' => 4, 'q2' => 2, 'q3' => 4, 'q4' => 1, 'q5' => 4,
+                'q6' => 2, 'q7' => 5, 'q8' => 2, 'q9' => 4, 'q10' => 2,
+                'comments' => 'Pemisahan hak akses berbasis role (admin dan customer) sudah berjalan sesuai standar keamanan web, menu Portal Admin tidak tampil di sisi pembeli.',
+            ],
+            [
+                'respondent_name' => 'Putri Rahmawati (Pembeli)',
+                'respondent_role' => 'Pembeli',
+                'q1' => 5, 'q2' => 2, 'q3' => 4, 'q4' => 1, 'q5' => 5,
+                'q6' => 2, 'q7' => 4, 'q8' => 2, 'q9' => 5, 'q10' => 2,
+                'comments' => 'Senang karena stok yang tampil sesuai kondisi asli dan ada tombol WhatsApp CS langsung jika ingin menanyakan detail ukuran baju.',
+            ],
+            [
+                'respondent_name' => 'Arif Setiawan (Penguji Sistem)',
+                'respondent_role' => 'Penguji',
+                'q1' => 5, 'q2' => 1, 'q3' => 5, 'q4' => 1, 'q5' => 5,
+                'q6' => 1, 'q7' => 4, 'q8' => 1, 'q9' => 5, 'q10' => 2,
+                'comments' => 'Integrasi antara akun login, checkout, pengurangan stok otomatis, rollback saat pembatalan pesanan, dan laporan penjualan sangat konsisten.',
             ],
         ];
 

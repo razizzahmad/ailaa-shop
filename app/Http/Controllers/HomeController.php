@@ -118,3 +118,4 @@ class HomeController extends Controller
         return view('shop.track-order', compact('order'));
     }
 }
+

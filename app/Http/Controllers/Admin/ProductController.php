@@ -68,7 +68,7 @@ class ProductController extends Controller
             'cost_price' => 'nullable|numeric|min:0',
             'min_stock_alert' => 'required|integer|min:1',
             'description' => 'nullable|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'image_url' => 'nullable|url|max:500',
             'is_brand_sendiri' => 'nullable|boolean',
             'variants' => 'required|array|min:1',
@@ -87,7 +87,7 @@ class ProductController extends Controller
             } elseif ($request->filled('image_url')) {
                 $imagePath = $request->image_url;
             } else {
-                $imagePath = 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80';
+                $imagePath = '/storage/products/atasan-wanita-sage-floral.jpg';
             }
 
             $slug = Str::slug($request->name);
@@ -166,14 +166,14 @@ class ProductController extends Controller
             'cost_price' => 'nullable|numeric|min:0',
             'min_stock_alert' => 'required|integer|min:1',
             'description' => 'nullable|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'image_url' => 'nullable|url|max:500',
             'is_brand_sendiri' => 'nullable|boolean',
             'is_active' => 'nullable|boolean',
         ]);
 
         DB::transaction(function () use ($request, $product) {
-            $imagePath = $product->image;
+            $imagePath = $product->getRawOriginal('image');
             if ($request->hasFile('image')) {
                 $imagePath = '/storage/' . $request->file('image')->store('products', 'public');
             } elseif ($request->filled('image_url')) {
@@ -241,3 +241,4 @@ class ProductController extends Controller
         return redirect()->route('admin.products.index')->with('success', 'Produk berhasil dihapus dari sistem.');
     }
 }
+

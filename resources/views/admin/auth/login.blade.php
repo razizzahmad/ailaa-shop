@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Admin - Ailaa Shop Management</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-ailaa-square.png') }}">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,8 +39,8 @@
     <div class="w-full max-w-md">
         <!-- Logo and Heading -->
         <div class="text-center mb-8">
-            <div class="w-14 h-14 rounded-2xl bg-sage-700 flex items-center justify-center text-white mx-auto mb-3 shadow-xl font-serif text-2xl font-bold">
-                A
+            <div class="w-16 h-16 rounded-2xl bg-slate-800 border border-amber-400/30 flex items-center justify-center p-2 mx-auto mb-3 shadow-xl overflow-hidden">
+                <img src="{{ asset('images/logo-ailaa-icon.png') }}" alt="Logo Ailaa Shop" class="w-full h-full object-contain">
             </div>
             <h1 class="font-serif text-2xl font-bold text-white tracking-wide">Ailaa Shop Admin</h1>
             <p class="text-xs text-slate-400 mt-1">Sistem Manajemen Inventori & Pesanan Brand Lokal</p>
@@ -55,13 +56,13 @@
                 </div>
             @endif
 
-            <form action="{{ route('admin.login.submit') }}" method="POST" class="space-y-4">
+            <form action="{{ route('admin.login.submit') }}" method="POST" autocomplete="off" class="space-y-4">
                 @csrf
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1.5">Alamat Email</label>
                     <div class="relative">
-                        <input type="email" id="inputEmail" name="email" value="{{ old('email', 'admin@ailaashop.com') }}" required class="w-full text-xs pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-sage-500 focus:ring-1 focus:ring-sage-500">
+                        <input type="email" id="inputEmail" name="email" value="{{ old('email') }}" autocomplete="off" placeholder="Masukkan email admin" required class="w-full text-xs pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-sage-500 focus:ring-1 focus:ring-sage-500">
                         <i class="fa-solid fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
                     </div>
                 </div>
@@ -69,7 +70,7 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1.5">Kata Sandi (Password)</label>
                     <div class="relative">
-                        <input type="password" id="inputPassword" name="password" value="password" required class="w-full text-xs pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-sage-500 focus:ring-1 focus:ring-sage-500">
+                        <input type="password" id="inputPassword" name="password" value="" autocomplete="new-password" placeholder="Masukkan kata sandi" required class="w-full text-xs pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-sage-500 focus:ring-1 focus:ring-sage-500">
                         <i class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
                     </div>
                 </div>
@@ -86,21 +87,6 @@
                 </button>
             </form>
 
-            <!-- Quick Demo Credentials for Prototype Testing -->
-            <div class="mt-6 pt-5 border-t border-slate-700 text-center">
-                <span class="text-[11px] text-slate-400 block mb-2">Akun Uji Coba Cepat (Demo Prototipe):</span>
-                <div class="grid grid-cols-2 gap-2 text-[10px]">
-                    <button type="button" onclick="fillAdmin()" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-700 text-slate-300 transition text-left">
-                        <strong class="text-amber-400 block">Owner / Admin:</strong>
-                        admin@ailaashop.com / password
-                    </button>
-                    <button type="button" onclick="fillStaff()" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-700 text-slate-300 transition text-left">
-                        <strong class="text-emerald-400 block">Staff Inventori:</strong>
-                        staff@ailaashop.com / password
-                    </button>
-                </div>
-            </div>
-
         </div>
 
         <div class="text-center mt-6">
@@ -110,15 +96,6 @@
         </div>
     </div>
 
-    <script>
-        function fillAdmin() {
-            document.getElementById('inputEmail').value = 'admin@ailaashop.com';
-            document.getElementById('inputPassword').value = 'password';
-        }
-        function fillStaff() {
-            document.getElementById('inputEmail').value = 'staff@ailaashop.com';
-            document.getElementById('inputPassword').value = 'password';
-        }
-    </script>
 </body>
 </html>
+

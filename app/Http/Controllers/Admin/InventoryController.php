@@ -158,3 +158,4 @@ class InventoryController extends Controller
         return view('admin.inventory.logs', compact('logs'));
     }
 }
+
