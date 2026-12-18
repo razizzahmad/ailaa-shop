@@ -199,7 +199,7 @@
                     <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
                         <img src="{{ $order->payment_proof_url }}" alt="Bukti Pembayaran" class="w-full max-h-64 object-contain">
                     </div>
-                    <a href="{{ $order->payment_proof_url }}" target="_blank" class="block text-center text-xs font-semibold text-sage-700 hover:underline">
+                    <a href="{{ $order->payment_proof_url }}" download="bukti-{{ $order->order_number }}.jpg" class="block text-center text-xs font-semibold text-sage-700 hover:underline">
                         Buka Gambar Ukuran Penuh &rarr;
                     </a>
                 @else

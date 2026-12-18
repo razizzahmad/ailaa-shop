@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\StockLog;
+use App\Support\ImageStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -82,8 +83,7 @@ class ProductController extends Controller
         DB::transaction(function () use ($request) {
             $imagePath = null;
             if ($request->hasFile('image')) {
-                $imagePath = $request->file('image')->store('products', 'public');
-                $imagePath = '/storage/' . $imagePath;
+                $imagePath = ImageStorage::store($request->file('image'), 'products', true);
             } elseif ($request->filled('image_url')) {
                 $imagePath = $request->image_url;
             } else {
@@ -175,7 +175,7 @@ class ProductController extends Controller
         DB::transaction(function () use ($request, $product) {
             $imagePath = $product->getRawOriginal('image');
             if ($request->hasFile('image')) {
-                $imagePath = '/storage/' . $request->file('image')->store('products', 'public');
+                $imagePath = ImageStorage::store($request->file('image'), 'products', true);
             } elseif ($request->filled('image_url')) {
                 $imagePath = $request->image_url;
             }

@@ -147,12 +147,17 @@
                     <h3 class="text-xs font-bold text-gray-900 mb-2">Unggah Bukti Transfer (Opsional):</h3>
                     
                     @if($order->payment_proof)
-                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <i class="fa-solid fa-file-image text-emerald-600"></i>
-                                <span>Bukti transfer sudah berhasil diunggah.</span>
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-file-image text-emerald-600"></i>
+                                    <span>Bukti transfer sudah berhasil diunggah.</span>
+                                </div>
+                                <a href="{{ $order->payment_proof_url }}" download="bukti-{{ $order->order_number }}.jpg" class="text-[11px] font-bold text-emerald-700 underline">Unduh Foto</a>
                             </div>
-                            <a href="{{ $order->payment_proof_url }}" target="_blank" class="text-[11px] font-bold text-emerald-700 underline">Lihat Foto</a>
+                            <div class="rounded-lg overflow-hidden border border-emerald-200 bg-white p-1">
+                                <img src="{{ $order->payment_proof_url }}" alt="Bukti Pembayaran" class="w-full max-h-56 object-contain rounded">
+                            </div>
                         </div>
                     @else
                         <form action="{{ route('order.uploadProof', $order->order_number) }}" method="POST" enctype="multipart/form-data" class="space-y-3">

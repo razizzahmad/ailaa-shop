@@ -61,7 +61,11 @@ class Product extends Model
             return asset('storage/products/atasan-wanita-sage-floral.jpg');
         }
 
-        if (str_starts_with($value, 'http://') || str_starts_with($value, 'https://')) {
+        if (
+            str_starts_with($value, 'http://')
+            || str_starts_with($value, 'https://')
+            || str_starts_with($value, 'data:image/')
+        ) {
             return $value;
         }
 

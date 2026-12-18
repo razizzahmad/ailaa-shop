@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\ProductVariant;
 use App\Models\StockLog;
+use App\Support\ImageStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -225,11 +226,11 @@ class CheckoutController extends Controller
         $order = Order::where('order_number', $orderNumber)->firstOrFail();
 
         $request->validate([
-            'payment_proof' => 'required|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'payment_proof' => 'required|image|mimes:jpeg,png,jpg,webp|max:5120',
         ]);
 
         if ($request->hasFile('payment_proof')) {
-            $path = $request->file('payment_proof')->store('payment_proofs', 'public');
+            $path = ImageStorage::store($request->file('payment_proof'), 'payment_proofs', false);
             $order->update([
                 'payment_proof' => $path,
                 'payment_status' => 'paid',

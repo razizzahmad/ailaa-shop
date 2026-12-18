@@ -66,7 +66,11 @@ class Order extends Model
             return null;
         }
 
-        if (str_starts_with($this->payment_proof, 'http://') || str_starts_with($this->payment_proof, 'https://')) {
+        if (
+            str_starts_with($this->payment_proof, 'http://')
+            || str_starts_with($this->payment_proof, 'https://')
+            || str_starts_with($this->payment_proof, 'data:image/')
+        ) {
             return $this->payment_proof;
         }
 
