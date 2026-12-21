@@ -91,9 +91,40 @@
                     </h3>
 
                     @php
-                        $waMsg = urlencode("Halo Kak {$order->customer_name}, kami dari Butik Ailaa Shop terkait pesanan Anda #{$order->order_number}...");
+                        $cleanPhone = preg_replace('/[^0-9]/', '', $order->customer_phone);
+                        if (str_starts_with($cleanPhone, '0')) {
+                            $cleanPhone = '62' . substr($cleanPhone, 1);
+                        }
+
+                        $itemSummary = $order->items->map(fn ($i) => "- {$i->product_name} ({$i->quantity} pcs)")->implode("\n");
+                        $formattedTotal = 'Rp ' . number_format($order->total_amount, 0, ',', '.');
+                        $isPickup = str_contains(strtolower($order->shipping_courier), 'ambil di toko');
+                        $resiInfo = $order->tracking_number ? "\nNo. Resi: *{$order->tracking_number}*" : '';
+
+                        $statusDetail = match ($order->order_status) {
+                            'pending' => "Saat ini pesanan Anda berstatus *Menunggu Pembayaran / Konfirmasi*.\nSilakan selesaikan pembayaran dan unggah bukti transfer melalui halaman invoice agar pesanan dapat segera kami proses ya Kak.",
+                            'processing' => $isPickup
+                                ? "Pembayaran Anda sudah kami terima dan saat ini pesanan sedang kami siapkan. Kami akan segera mengabari kembali begitu pesanan *siap diambil di Toko Ailaa* ya Kak!"
+                                : "Pembayaran Anda sudah kami terima dan saat ini pesanan sedang kami kemas. Kami akan segera mengirimkan nomor resi begitu paket diserahkan ke kurir *{$order->shipping_courier}* ya Kak!",
+                            'shipped' => $isPickup
+                                ? "Kabar baik Kak! Pesanan Anda *sudah siap diambil di Toko Ailaa*. Silakan tunjukkan nomor pesanan ini saat pengambilan ya Kak."
+                                : "Kabar baik Kak! Pesanan Anda *sudah dikirim* melalui *{$order->shipping_courier}*.{$resiInfo}\nAnda dapat memantau pengirimannya melalui menu Lacak Pesanan di website Ailaa Shop.",
+                            'completed' => "Pesanan Anda telah berstatus *Selesai*. Terima kasih banyak sudah berbelanja di Ailaa Shop, semoga produknya cocok dan memuaskan ya Kak! Ditunggu orderan berikutnya.",
+                            'cancelled' => "Mohon maaf Kak, pesanan Anda saat ini berstatus *Dibatalkan*" . ($order->cancellation_reason ? " (Alasan: {$order->cancellation_reason})" : '') . ". Jika ingin melakukan pemesanan ulang atau ada pertanyaan, silakan balas pesan ini ya Kak.",
+                            default => "Status pesanan Anda saat ini: *{$order->status_label}*. Jika ada pertanyaan lebih lanjut, silakan balas pesan ini ya Kak.",
+                        };
+
+                        $waText = "Halo Kak *{$order->customer_name}*, kami dari *Ailaa Shop* menginformasikan update pesanan Anda:\n\n"
+                            . "No. Pesanan: *#{$order->order_number}*\n"
+                            . "Rincian Produk:\n{$itemSummary}\n"
+                            . "Total Tagihan: *{$formattedTotal}*\n"
+                            . "Pengiriman: {$order->shipping_courier}\n\n"
+                            . "{$statusDetail}\n\n"
+                            . "Terima kasih sudah berbelanja di Ailaa Shop!";
+
+                        $waMsg = rawurlencode($waText);
                     @endphp
-                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $order->customer_phone) }}?text={{ $waMsg }}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition flex items-center gap-1.5 shadow-sm">
+                    <a href="https://wa.me/{{ $cleanPhone }}?text={{ $waMsg }}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition flex items-center gap-1.5 shadow-sm">
                         <i class="fa-brands fa-whatsapp text-sm"></i>
                         <span>Chat WhatsApp Pembeli</span>
                     </a>
