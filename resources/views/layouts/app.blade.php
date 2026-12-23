@@ -252,7 +252,7 @@
     <!-- Footer -->
     <footer class="bg-gray-900 text-gray-300 pt-16 pb-8 border-t border-gray-800 mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-gray-800">
                 
                 <!-- Brand Info -->
                 <div class="space-y-4">
@@ -263,7 +263,7 @@
                         <span class="font-serif-luxury text-2xl font-bold text-white">Ailaa Shop</span>
                     </div>
                     <p class="text-xs text-gray-400 leading-relaxed">
-                        Toko pakaian brand lokal eksklusif berkualitas tinggi. Didesain dengan material premium yang jatuh, adem, dan nyaman untuk menemani gaya berpakaian harian Anda.
+                        Toko pakaian brand lokal eksklusif berkualitas tinggi di Bandar Lampung. Kurasi koleksi fashion pilihan yang nyaman, rapi, dan stylish untuk menemani gaya harian Anda.
                     </p>
                     <div class="flex items-center gap-3 text-gray-400 text-sm">
                         <a href="https://www.instagram.com/ailaashop/" target="_blank" title="Instagram @ailaashop" class="w-8 h-8 rounded-full bg-gray-800 hover:bg-sage-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
@@ -282,20 +282,6 @@
                         <li><a href="{{ route('cart.index') }}" class="hover:text-sage-400 transition">Keranjang Belanja</a></li>
                         <li><a href="{{ route('shop.track') }}" class="hover:text-sage-400 transition">Lacak Status Pesanan</a></li>
                     </ul>
-                </div>
-
-                <!-- Testing & Research Info -->
-                <div>
-                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Informasi Penelitian</h4>
-                    <p class="text-xs text-gray-400 leading-relaxed mb-3">
-                        Prototipe E-Commerce berbasis Web dengan Fitur Manajemen Inventori untuk Meningkatkan Efisiensi Penjualan Produk Pakaian Brand Lokal pada Ailaa Shop.
-                    </p>
-                    <div class="space-y-2 text-xs">
-                        <a href="{{ route('testing.index') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-900/60 text-indigo-300 border border-indigo-700/50 hover:bg-indigo-800 transition">
-                            <i class="fa-solid fa-chart-simple"></i>
-                            <span>Evaluasi SUS & Black Box</span>
-                        </a>
-                    </div>
                 </div>
 
                 <!-- Customer Service & Payment -->
@@ -327,8 +313,8 @@
 
             <!-- Copyright -->
             <div class="pt-8 text-center text-xs text-gray-500 flex flex-col sm:flex-row items-center justify-between gap-2">
-                <span>&copy; {{ date('Y') }} Ailaa Shop. Hak Cipta Dilindungi. Prototipe Sistem E-Commerce & Inventori.</span>
-                <span class="text-gray-600">Dikembangkan dengan Laravel & MySQL</span>
+                <span>&copy; {{ date('Y') }} Ailaa Shop Bandar Lampung. Hak Cipta Dilindungi.</span>
+                <span class="text-gray-600">Fashion Shop &amp; Brand Lokal</span>
             </div>
         </div>
     </footer>
