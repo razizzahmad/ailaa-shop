@@ -37,8 +37,8 @@
                 <img src="{{ asset('images/logo-ailaa-square.png') }}" alt="Logo Ailaa Shop" class="w-14 h-14 object-contain rounded-xl border border-gray-100 p-1">
                 <div>
                     <h1 class="font-serif text-2xl font-bold text-gray-900 tracking-wide">Ailaa Shop</h1>
-                    <p class="text-xs text-gray-500">Butik Fashion & Pakaian Brand Lokal Eksklusif</p>
-                    <p class="text-[10px] text-gray-400 mt-0.5">WhatsApp CS: +62 822-7915-6932 | Website: ailaashop.com</p>
+                    <p class="text-xs text-gray-500">Fashion Shop &amp; Pakaian Brand Lokal (Buka 10.00 – 20.00 WIB)</p>
+                    <p class="text-[10px] text-gray-400 mt-0.5">WhatsApp CS: 0897-2233-456 | IG: @ailaashop</p>
                 </div>
             </div>
             <div class="text-right">
@@ -53,8 +53,8 @@
             <div class="space-y-1 p-3.5 rounded-xl bg-gray-50 border border-gray-100">
                 <span class="text-[10px] font-bold text-gray-400 uppercase block">PENGIRIM:</span>
                 <strong class="text-gray-900 block font-bold text-sm">Ailaa Shop Official</strong>
-                <span class="text-gray-600 block">Sentra Fashion Brand Lokal, Indonesia</span>
-                <span class="text-gray-600 block">Telp / WA: 0812-3456-7890</span>
+                <span class="text-gray-600 block">Jl. ZA Pagar Alam No.10, Labuhan Ratu, Bandar Lampung 35142</span>
+                <span class="text-gray-600 block">Telp / WA: 0897-2233-456</span>
             </div>
 
             <div class="space-y-1 p-3.5 rounded-xl bg-gray-50 border border-gray-100">

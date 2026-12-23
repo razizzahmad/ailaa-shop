@@ -86,35 +86,13 @@
                     </p>
 
                     <div class="space-y-3">
-                        <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between">
+                        <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200 flex items-center justify-between">
                             <div>
-                                <span class="text-[10px] font-bold text-gray-500 uppercase block">Bank Central Asia (BCA)</span>
-                                <span class="font-mono text-sm font-extrabold text-gray-900">829-102-9100</span>
-                                <span class="text-[10px] text-gray-500 block">a.n Ailaa Shop Official</span>
+                                <span class="text-[10px] font-bold text-blue-700 uppercase block">Bank Central Asia (BCA Only)</span>
+                                <span class="font-mono text-base font-extrabold text-gray-900 block mt-0.5">829-102-9100</span>
+                                <span class="text-[11px] text-gray-600 block">a.n Ailaa Shop Official <span class="text-[10px] text-amber-700 font-semibold">(Rekening Dummy)</span></span>
                             </div>
-                            <button onclick="navigator.clipboard.writeText('8291029100'); alert('Nomor rekening BCA berhasil disalin!');" class="p-2 rounded-lg bg-white border border-gray-200 text-xs text-gray-600 hover:text-sage-700 hover:bg-gray-50" title="Salin Rekening">
-                                <i class="fa-regular fa-copy"></i>
-                            </button>
-                        </div>
-
-                        <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between">
-                            <div>
-                                <span class="text-[10px] font-bold text-gray-500 uppercase block">Bank Syariah Indonesia (BSI)</span>
-                                <span class="font-mono text-sm font-extrabold text-gray-900">719-002-8812</span>
-                                <span class="text-[10px] text-gray-500 block">a.n Ailaa Butik Busana</span>
-                            </div>
-                            <button onclick="navigator.clipboard.writeText('7190028812'); alert('Nomor rekening BSI berhasil disalin!');" class="p-2 rounded-lg bg-white border border-gray-200 text-xs text-gray-600 hover:text-sage-700 hover:bg-gray-50" title="Salin Rekening">
-                                <i class="fa-regular fa-copy"></i>
-                            </button>
-                        </div>
-
-                        <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between">
-                            <div>
-                                <span class="text-[10px] font-bold text-gray-500 uppercase block">Bank Mandiri</span>
-                                <span class="font-mono text-sm font-extrabold text-gray-900">137-00-1928-1122</span>
-                                <span class="text-[10px] text-gray-500 block">a.n Ailaa Shop Official</span>
-                            </div>
-                            <button onclick="navigator.clipboard.writeText('1370019281122'); alert('Nomor rekening Mandiri berhasil disalin!');" class="p-2 rounded-lg bg-white border border-gray-200 text-xs text-gray-600 hover:text-sage-700 hover:bg-gray-50" title="Salin Rekening">
+                            <button onclick="navigator.clipboard.writeText('8291029100'); alert('Nomor rekening BCA berhasil disalin!');" class="p-2.5 rounded-lg bg-white border border-blue-200 text-xs text-blue-700 hover:bg-blue-50 transition" title="Salin Rekening">
                                 <i class="fa-regular fa-copy"></i>
                             </button>
                         </div>
@@ -175,7 +153,7 @@
                     $waText = urlencode("Halo Admin Ailaa Shop, saya ingin konfirmasi pesanan:\n\nNomor Pesanan: {$order->order_number}\nNama: {$order->customer_name}\nTotal: Rp " . number_format($order->total_amount, 0, ',', '.') . "\nMetode: {$order->payment_method_label}\n\nMohon dicek dan diproses ya min, terima kasih!");
                 @endphp
                 <div class="pt-2">
-                    <a href="https://wa.me/6282279156932?text={{ $waText }}" target="_blank" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2">
+                    <a href="https://wa.me/628972233456?text={{ $waText }}" target="_blank" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2">
                         <i class="fa-brands fa-whatsapp text-lg"></i>
                         <span>Konfirmasi Langsung via WhatsApp</span>
                     </a>

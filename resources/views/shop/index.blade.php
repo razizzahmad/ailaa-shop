@@ -283,7 +283,7 @@
                 </div>
                 <h3 class="font-bold text-base text-gray-900 mb-1">Kualitas Brand Lokal Asli</h3>
                 <p class="text-xs text-gray-500 leading-relaxed">
-                    Material brand lokal premium (Armani silk, rayon viscose, dan katun bordir mikro) yang awet, jatuh, dan dingin dipakai.
+                    Kurasi koleksi fashion pilihan (atasan katun, blazer elegan, kemeja, hingga kaos kasual) yang nyaman, rapi, dan awet dipakai sehari-hari.
                 </p>
             </div>
         </div>

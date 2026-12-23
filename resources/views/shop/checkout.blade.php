@@ -147,8 +147,8 @@
                                 <div class="flex items-center gap-2.5">
                                     <input type="radio" name="shipping_courier" value="Ambil di Toko Ailaa" data-cost="0" class="text-sage-700 focus:ring-sage-600">
                                     <div>
-                                        <div class="text-xs font-bold text-gray-900">Ambil di Butik Ailaa</div>
-                                        <div class="text-[10px] text-gray-500">Langsung di Toko Fisik</div>
+                                        <div class="text-xs font-bold text-gray-900">Ambil di Toko Ailaa</div>
+                                        <div class="text-[10px] text-gray-500">Jl. ZA Pagar Alam No.10 (10.00–20.00)</div>
                                     </div>
                                 </div>
                                 <span class="text-xs font-extrabold text-emerald-600">GRATIS</span>
@@ -156,41 +156,19 @@
                         </div>
                     </div>
 
-                    <!-- Pilihan Pembayaran -->
+                    <!-- Pilihan Pembayaran (BCA Only) -->
                     <div class="pt-3 border-t border-gray-100">
-                        <label class="block text-xs font-bold text-gray-700 mb-2">Pilih Cara Pembayaran:</label>
+                        <label class="block text-xs font-bold text-gray-700 mb-2">Metode Pembayaran (BCA Only):</label>
                         <div class="space-y-2.5">
                             <label class="p-3.5 rounded-xl border-2 border-sage-600 bg-sage-50/50 cursor-pointer flex items-center justify-between transition payment-card">
                                 <div class="flex items-center gap-3">
                                     <input type="radio" name="payment_method" value="bank_transfer" checked class="text-sage-700 focus:ring-sage-600">
                                     <div>
-                                        <div class="text-xs font-bold text-gray-900">Transfer Bank Otomatis</div>
-                                        <div class="text-[11px] text-gray-500">BCA, Mandiri, BRI, Bank Syariah Indonesia (BSI)</div>
+                                        <div class="text-xs font-bold text-gray-900">Transfer Bank BCA (BCA Only)</div>
+                                        <div class="text-[11px] text-gray-500">Pembayaran resmi Ailaa Shop hanya melalui Transfer Bank BCA. Unggah bukti transfer di halaman invoice.</div>
                                     </div>
                                 </div>
-                                <i class="fa-solid fa-building-columns text-sage-700 text-lg"></i>
-                            </label>
-
-                            <label class="p-3.5 rounded-xl border-2 border-gray-200 hover:border-gray-300 bg-white cursor-pointer flex items-center justify-between transition payment-card">
-                                <div class="flex items-center gap-3">
-                                    <input type="radio" name="payment_method" value="qris" class="text-sage-700 focus:ring-sage-600">
-                                    <div>
-                                        <div class="text-xs font-bold text-gray-900">QRIS (Scan & Pay)</div>
-                                        <div class="text-[11px] text-gray-500">Gopay, OVO, Dana, ShopeePay, LinkAja & Seluruh Mobile Banking</div>
-                                    </div>
-                                </div>
-                                <i class="fa-solid fa-qrcode text-gray-700 text-lg"></i>
-                            </label>
-
-                            <label class="p-3.5 rounded-xl border-2 border-gray-200 hover:border-gray-300 bg-white cursor-pointer flex items-center justify-between transition payment-card">
-                                <div class="flex items-center gap-3">
-                                    <input type="radio" name="payment_method" value="cod" class="text-sage-700 focus:ring-sage-600">
-                                    <div>
-                                        <div class="text-xs font-bold text-gray-900">COD (Cash on Delivery)</div>
-                                        <div class="text-[11px] text-gray-500">Bayar langsung tunai kepada kurir saat pesanan sampai di rumah Anda</div>
-                                    </div>
-                                </div>
-                                <i class="fa-solid fa-hand-holding-dollar text-gray-700 text-lg"></i>
+                                <span class="px-2.5 py-1 rounded-lg bg-blue-900 text-white font-extrabold text-[10px] tracking-wider flex-shrink-0">BCA</span>
                             </label>
                         </div>
                     </div>

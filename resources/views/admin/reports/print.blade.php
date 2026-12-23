@@ -39,8 +39,8 @@
                 <img src="{{ asset('images/logo-ailaa-square.png') }}" alt="Logo Ailaa Shop" class="w-14 h-14 object-contain rounded-xl border border-slate-200 p-1">
                 <div>
                     <h1 class="text-2xl font-bold tracking-wide text-slate-900" style="font-family: Georgia, serif;">Ailaa Shop</h1>
-                    <p class="text-xs text-slate-500">Butik Fashion &amp; Pakaian Brand Lokal Eksklusif</p>
-                    <p class="text-[11px] text-slate-400">WhatsApp CS: +62 822-7915-6932 | Sistem Manajemen Inventori &amp; Penjualan</p>
+                    <p class="text-xs text-slate-500">Jl. ZA Pagar Alam No.10, Labuhan Ratu, Bandar Lampung 35142</p>
+                    <p class="text-[11px] text-slate-400">WhatsApp CS: 0897-2233-456 | IG: @ailaashop | Buka Setiap Hari 10.00 – 20.00</p>
                 </div>
             </div>
             <div class="text-right">

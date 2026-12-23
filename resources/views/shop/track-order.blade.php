@@ -134,7 +134,7 @@
                         <span>Lihat Halaman Invoice Lengkap</span>
                     </a>
 
-                    <a href="https://wa.me/6282279156932?text=Halo%20Admin,%20saya%20mau%20tanya%20status%20pesanan%20{{ $order->order_number }}" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500 transition flex items-center gap-1.5">
+                    <a href="https://wa.me/628972233456?text=Halo%20Admin,%20saya%20mau%20tanya%20status%20pesanan%20{{ $order->order_number }}" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500 transition flex items-center gap-1.5">
                         <i class="fa-brands fa-whatsapp"></i>
                         <span>Hubungi CS</span>
                     </a>

@@ -266,9 +266,9 @@
                         Toko pakaian brand lokal eksklusif berkualitas tinggi. Didesain dengan material premium yang jatuh, adem, dan nyaman untuk menemani gaya berpakaian harian Anda.
                     </p>
                     <div class="flex items-center gap-3 text-gray-400 text-sm">
-                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 hover:bg-sage-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 hover:bg-sage-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-whatsapp"></i></a>
-                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 hover:bg-sage-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://www.instagram.com/ailaashop/" target="_blank" title="Instagram @ailaashop" class="w-8 h-8 rounded-full bg-gray-800 hover:bg-sage-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/628972233456" target="_blank" title="WhatsApp Ailaa Shop" class="w-8 h-8 rounded-full bg-gray-800 hover:bg-sage-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://linktr.ee/ailaashoop" target="_blank" title="Linktree Ailaa Shop" class="w-8 h-8 rounded-full bg-gray-800 hover:bg-sage-600 hover:text-white flex items-center justify-center transition"><i class="fa-solid fa-link"></i></a>
                     </div>
                 </div>
 
@@ -304,25 +304,22 @@
                     <ul class="space-y-2 text-xs text-gray-400">
                         <li class="flex items-center gap-2">
                             <i class="fa-solid fa-phone text-sage-400"></i>
-                            <span>+62 822-7915-6932</span>
+                            <span>0897-2233-456</span>
                         </li>
                         <li class="flex items-center gap-2">
-                            <i class="fa-solid fa-envelope text-sage-400"></i>
-                            <span>kontak@ailaashop.com</span>
+                            <i class="fa-regular fa-clock text-sage-400"></i>
+                            <span>Buka Setiap Hari: 10.00 – 20.00 WIB</span>
                         </li>
-                        <li class="flex items-center gap-2">
-                            <i class="fa-solid fa-location-dot text-sage-400"></i>
-                            <span>Sentra Fashion Brand Lokal, Indonesia</span>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-location-dot text-sage-400 mt-0.5"></i>
+                            <span>Jl. ZA Pagar Alam No.10, Labuhan Ratu, Bandar Lampung 35142</span>
                         </li>
                     </ul>
                     <div class="mt-4 pt-4 border-t border-gray-800">
                         <span class="text-[11px] text-gray-500 block mb-2">Metode Pembayaran:</span>
-                        <div class="flex items-center gap-2 text-gray-400 text-xs">
-                            <span class="px-2 py-1 bg-gray-800 rounded font-semibold text-[10px]">BCA</span>
-                            <span class="px-2 py-1 bg-gray-800 rounded font-semibold text-[10px]">MANDIRI</span>
-                            <span class="px-2 py-1 bg-gray-800 rounded font-semibold text-[10px]">BRI</span>
-                            <span class="px-2 py-1 bg-gray-800 rounded font-semibold text-[10px]">QRIS</span>
-                            <span class="px-2 py-1 bg-gray-800 rounded font-semibold text-[10px]">COD</span>
+                        <div class="flex items-center gap-2 text-gray-300 text-xs">
+                            <span class="px-2.5 py-1 bg-blue-900/60 border border-blue-700/60 text-blue-200 rounded font-bold text-[10px]">BCA ONLY</span>
+                            <span class="text-[10px] text-gray-400">Transfer Bank BCA</span>
                         </div>
                     </div>
                 </div>
@@ -331,13 +328,13 @@
             <!-- Copyright -->
             <div class="pt-8 text-center text-xs text-gray-500 flex flex-col sm:flex-row items-center justify-between gap-2">
                 <span>&copy; {{ date('Y') }} Ailaa Shop. Hak Cipta Dilindungi. Prototipe Sistem E-Commerce & Inventori.</span>
-                <span class="text-gray-600">Dikembangkan dengan Laravel & MySQL / SQLite</span>
+                <span class="text-gray-600">Dikembangkan dengan Laravel & MySQL</span>
             </div>
         </div>
     </footer>
 
     <!-- WhatsApp Floating Action Button -->
-    <a href="https://wa.me/6282279156932?text=Halo%20Admin%20Ailaa%20Shop,%20saya%20tertarik%20dengan%20koleksi%20brand%20lokal%20Anda" target="_blank" class="fixed bottom-6 right-6 z-50 bg-emerald-600 hover:bg-emerald-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition duration-300 group" title="Chat WhatsApp Customer Service">
+    <a href="https://wa.me/628972233456?text=Halo%20Admin%20Ailaa%20Shop,%20saya%20tertarik%20dengan%20koleksi%20brand%20lokal%20Anda" target="_blank" class="fixed bottom-6 right-6 z-50 bg-emerald-600 hover:bg-emerald-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition duration-300 group" title="Chat WhatsApp Customer Service">
         <i class="fa-brands fa-whatsapp text-3xl"></i>
         <span class="absolute right-16 bg-gray-900 text-white text-xs px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition pointer-events-none shadow-md">
             Butuh Bantuan? Chat CS Kami

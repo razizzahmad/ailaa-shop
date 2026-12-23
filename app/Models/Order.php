@@ -109,8 +109,8 @@ class Order extends Model
     public function getPaymentMethodLabelAttribute(): string
     {
         return match ($this->payment_method) {
-            'bank_transfer' => 'Transfer Bank (BCA / Mandiri / BRI / BSI)',
-            'qris' => 'QRIS (Gopay / OVO / Dana / LinkAja / ShopeePay)',
+            'bank_transfer' => 'Transfer Bank BCA (BCA Only)',
+            'qris' => 'QRIS',
             'cod' => 'COD (Bayar di Tempat)',
             default => ucfirst($this->payment_method),
         };
