@@ -20,9 +20,9 @@
 <body class="bg-gray-100 p-6 text-gray-800">
 
     <div class="max-w-3xl mx-auto mb-4 no-print flex items-center justify-between">
-        <button onclick="window.history.back()" class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50">
-            &larr; Kembali
-        </button>
+        <a href="{{ route('admin.orders.show', $order->id) }}" class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 inline-block">
+            &larr; Kembali ke Detail Pesanan
+        </a>
         <button onclick="window.print()" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shadow hover:bg-slate-800">
             Cetak Dokumen (Print / PDF)
         </button>
