@@ -31,7 +31,7 @@
                 <a href="{{ route('admin.reports.index', ['period' => 'last_month']) }}" class="px-3 py-1.5 rounded-xl text-xs font-bold transition {{ $period === 'last_month' ? 'bg-sage-700 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                     Bulan Lalu
                 </a>
-                <a href="{{ route('admin.reports.print', request()->query()) }}" target="_blank" class="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition flex items-center gap-1.5 shadow-sm">
+                <a href="{{ route('admin.reports.print', request()->query()) }}" class="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition flex items-center gap-1.5 shadow-sm">
                     <i class="fa-solid fa-print"></i>
                     <span>Cetak Laporan</span>
                 </a>

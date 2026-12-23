@@ -15,7 +15,7 @@
         </a>
 
         <div class="flex items-center gap-2">
-            <a href="{{ route('admin.orders.print', $order->id) }}" target="_blank" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5">
+            <a href="{{ route('admin.orders.print', $order->id) }}" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5">
                 <i class="fa-solid fa-print"></i>
                 <span>Cetak Invoice / Label Pengiriman</span>
             </a>

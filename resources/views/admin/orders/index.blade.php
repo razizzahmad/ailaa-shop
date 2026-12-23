@@ -103,7 +103,7 @@
                                     <a href="{{ route('admin.orders.show', $order->id) }}" class="px-3 py-1.5 rounded-lg bg-sage-50 text-sage-800 hover:bg-sage-700 hover:text-white font-bold text-xs transition" title="Lihat Detail & Proses">
                                         Detail
                                     </a>
-                                    <a href="{{ route('admin.orders.print', $order->id) }}" target="_blank" class="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:text-slate-900" title="Cetak Surat Jalan / Invoice">
+                                    <a href="{{ route('admin.orders.print', $order->id) }}" class="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:text-slate-900" title="Cetak Surat Jalan / Invoice">
                                         <i class="fa-solid fa-print text-xs"></i>
                                     </a>
                                 </div>
