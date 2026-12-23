@@ -252,17 +252,17 @@
     <!-- Footer -->
     <footer class="bg-gray-900 text-gray-300 pt-16 pb-8 border-t border-gray-800 mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-gray-800">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-gray-800">
                 
                 <!-- Brand Info -->
-                <div class="space-y-4">
+                <div class="md:col-span-5 space-y-4 pr-0 md:pr-8">
                     <div class="flex items-center gap-2.5">
                         <div class="w-10 h-10 rounded-full bg-gray-800 border border-amber-400/30 flex items-center justify-center p-1.5 overflow-hidden">
                             <img src="{{ asset('images/logo-ailaa-icon.png') }}" alt="Logo Ailaa Shop" class="w-full h-full object-contain">
                         </div>
                         <span class="font-serif-luxury text-2xl font-bold text-white">Ailaa Shop</span>
                     </div>
-                    <p class="text-xs text-gray-400 leading-relaxed">
+                    <p class="text-xs text-gray-400 leading-relaxed max-w-sm">
                         Toko pakaian brand lokal eksklusif berkualitas tinggi di Bandar Lampung. Kurasi koleksi fashion pilihan yang nyaman, rapi, dan stylish untuk menemani gaya harian Anda.
                     </p>
                     <div class="flex items-center gap-3 text-gray-400 text-sm">
@@ -273,7 +273,7 @@
                 </div>
 
                 <!-- Navigation Links -->
-                <div>
+                <div class="md:col-span-3">
                     <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Navigasi Belanja</h4>
                     <ul class="space-y-2 text-xs text-gray-400">
                         <li><a href="{{ route('shop.home') }}" class="hover:text-sage-400 transition">Beranda Utama</a></li>
@@ -285,7 +285,7 @@
                 </div>
 
                 <!-- Customer Service & Payment -->
-                <div>
+                <div class="md:col-span-4">
                     <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Bantuan & Kontak</h4>
                     <ul class="space-y-2 text-xs text-gray-400">
                         <li class="flex items-center gap-2">
