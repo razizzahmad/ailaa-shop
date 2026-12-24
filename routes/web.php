@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
@@ -104,4 +105,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // Sales Reports
     Route::get('/laporan', [ReportController::class, 'index'])->name('reports.index');
     Route::get('/laporan/cetak', [ReportController::class, 'print'])->name('reports.print');
+
+    // Store Bank & Contact Settings
+    Route::get('/pengaturan', [SettingController::class, 'index'])->name('settings.index');
+    Route::put('/pengaturan', [SettingController::class, 'update'])->name('settings.update');
 });

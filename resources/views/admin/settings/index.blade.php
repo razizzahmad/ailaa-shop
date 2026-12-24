@@ -1,0 +1,87 @@
+@extends('layouts.admin')
+
+@section('title', 'Pengaturan Rekening Bank & Toko')
+@section('page_title', 'Pengaturan Rekening Bank & Toko')
+@section('page_subtitle', 'Kelola rekening bank penerima pembayaran dan informasi toko yang tampil ke pembeli')
+
+@section('content')
+<div class="max-w-3xl mx-auto space-y-6">
+
+    <!-- Live Preview Card -->
+    <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-6 text-white shadow-lg border border-slate-700">
+        <div class="flex items-center justify-between gap-4 flex-wrap">
+            <div class="space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400 block">Rekening Pembayaran Aktif (Tampil di Invoice Pembeli)</span>
+                <div class="flex items-center gap-2.5 pt-1">
+                    <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-extrabold tracking-wider">{{ $storeInfo['bank_name'] }}</span>
+                    <span class="font-mono text-xl font-black tracking-wide">{{ $storeInfo['bank_account_number'] }}</span>
+                </div>
+                <span class="text-xs text-slate-300 block">a.n {{ $storeInfo['bank_account_name'] }}</span>
+            </div>
+            <div class="text-right text-xs text-slate-400">
+                <span class="block"><i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i> {{ $storeInfo['phone'] }}</span>
+                <span class="block mt-1 max-w-xs truncate">{{ $storeInfo['address'] }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Form -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider pb-3 border-b border-slate-100 flex items-center gap-2">
+            <i class="fa-solid fa-building-columns text-sage-700"></i>
+            <span>Perbarui Rekening Bank Penerima &amp; Kontak Toko</span>
+        </h3>
+
+        <form action="{{ route('admin.settings.update') }}" method="POST" class="space-y-5">
+            @csrf
+            @method('PUT')
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Bank Penerima <span class="text-rose-600">*</span></label>
+                    <select name="bank_name" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white font-bold text-slate-900 focus:outline-none focus:border-sage-600">
+                        @foreach(['BCA', 'BRI', 'Mandiri', 'BNI', 'BSI', 'CIMB Niaga', 'SeaBank', 'DANA', 'OVO', 'GoPay'] as $bank)
+                            <option value="{{ $bank }}" {{ old('bank_name', $storeInfo['bank_name']) === $bank ? 'selected' : '' }}>{{ $bank }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor Rekening Toko <span class="text-rose-600">*</span></label>
+                    <input type="text" name="bank_account_number" value="{{ old('bank_account_number', $storeInfo['bank_account_number']) }}" placeholder="Contoh: 829-102-9100" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 font-mono font-bold text-slate-900 focus:outline-none focus:border-sage-600">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Atas Nama Rekening <span class="text-rose-600">*</span></label>
+                    <input type="text" name="bank_account_name" value="{{ old('bank_account_name', $storeInfo['bank_account_name']) }}" placeholder="Contoh: Ailaa Shop Official" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 font-semibold text-slate-900 focus:outline-none focus:border-sage-600">
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">No. WhatsApp CS Toko <span class="text-rose-600">*</span></label>
+                    <input type="text" name="phone" value="{{ old('phone', $storeInfo['phone']) }}" placeholder="Contoh: 0897-2233-456" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 font-mono focus:outline-none focus:border-sage-600">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Alamat Toko Fisik <span class="text-rose-600">*</span></label>
+                    <input type="text" name="address" value="{{ old('address', $storeInfo['address']) }}" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-sage-600">
+                </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-info text-amber-600 mt-0.5"></i>
+                <span>Perubahan nama bank, nomor rekening, dan atas nama di sini akan <strong>langsung otomatis berubah</strong> pada halaman Checkout, Invoice Pembeli, dan Footer tanpa perlu mengubah kode website.</span>
+            </div>
+
+            <div class="flex justify-end pt-2">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-white font-bold text-xs shadow-md transition flex items-center gap-2">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span>Simpan Pengaturan Bank &amp; Toko</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+</div>
+@endsection

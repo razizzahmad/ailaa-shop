@@ -67,4 +67,22 @@ class User extends Authenticatable
     {
         return $this->hasMany(Order::class);
     }
+
+    /**
+     * Retrieve store bank account and contact settings from the primary admin account.
+     *
+     * @return array{bank_name: string, bank_account_number: string, bank_account_name: string, phone: string, address: string}
+     */
+    public static function storePaymentInfo(): array
+    {
+        $owner = self::where('role', 'admin')->orderBy('id')->first();
+
+        return [
+            'bank_name' => $owner?->bank_name ?: 'BCA',
+            'bank_account_number' => $owner?->bank_account_number ?: '829-102-9100',
+            'bank_account_name' => $owner?->bank_account_name ?: 'Ailaa Shop Official',
+            'phone' => $owner?->phone ?: '0897-2233-456',
+            'address' => $owner?->address ?: 'Jl. ZA Pagar Alam No.10, Labuhan Ratu, Bandar Lampung 35142',
+        ];
+    }
 }

@@ -156,19 +156,20 @@
                         </div>
                     </div>
 
-                    <!-- Pilihan Pembayaran (BCA Only) -->
+                    <!-- Pilihan Pembayaran (Dinamis dari Pengaturan Toko Admin) -->
+                    @php $storeBank = \App\Models\User::storePaymentInfo(); @endphp
                     <div class="pt-3 border-t border-gray-100">
-                        <label class="block text-xs font-bold text-gray-700 mb-2">Metode Pembayaran (BCA Only):</label>
+                        <label class="block text-xs font-bold text-gray-700 mb-2">Metode Pembayaran ({{ $storeBank['bank_name'] }} Only):</label>
                         <div class="space-y-2.5">
                             <label class="p-3.5 rounded-xl border-2 border-sage-600 bg-sage-50/50 cursor-pointer flex items-center justify-between transition payment-card">
                                 <div class="flex items-center gap-3">
                                     <input type="radio" name="payment_method" value="bank_transfer" checked class="text-sage-700 focus:ring-sage-600">
                                     <div>
-                                        <div class="text-xs font-bold text-gray-900">Transfer Bank BCA (BCA Only)</div>
-                                        <div class="text-[11px] text-gray-500">Pembayaran resmi Ailaa Shop hanya melalui Transfer Bank BCA. Unggah bukti transfer di halaman invoice.</div>
+                                        <div class="text-xs font-bold text-gray-900">Transfer Bank {{ $storeBank['bank_name'] }} ({{ $storeBank['bank_name'] }} Only)</div>
+                                        <div class="text-[11px] text-gray-500">Pembayaran resmi Ailaa Shop melalui {{ $storeBank['bank_name'] }} a.n {{ $storeBank['bank_account_name'] }}. Unggah bukti transfer di halaman invoice.</div>
                                     </div>
                                 </div>
-                                <span class="px-2.5 py-1 rounded-lg bg-blue-900 text-white font-extrabold text-[10px] tracking-wider flex-shrink-0">BCA</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-blue-900 text-white font-extrabold text-[10px] tracking-wider flex-shrink-0">{{ strtoupper($storeBank['bank_name']) }}</span>
                             </label>
                         </div>
                     </div>

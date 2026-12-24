@@ -86,13 +86,17 @@
                     </p>
 
                     <div class="space-y-3">
+                        @php
+                            $storeBank = \App\Models\User::storePaymentInfo();
+                            $cleanRek = preg_replace('/[^0-9]/', '', $storeBank['bank_account_number']);
+                        @endphp
                         <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200 flex items-center justify-between">
                             <div>
-                                <span class="text-[10px] font-bold text-blue-700 uppercase block">Bank Central Asia (BCA Only)</span>
-                                <span class="font-mono text-base font-extrabold text-gray-900 block mt-0.5">829-102-9100</span>
-                                <span class="text-[11px] text-gray-600 block">a.n Ailaa Shop Official <span class="text-[10px] text-amber-700 font-semibold">(Rekening Dummy)</span></span>
+                                <span class="text-[10px] font-bold text-blue-700 uppercase block">Bank {{ $storeBank['bank_name'] }} ({{ $storeBank['bank_name'] }} Only)</span>
+                                <span class="font-mono text-base font-extrabold text-gray-900 block mt-0.5">{{ $storeBank['bank_account_number'] }}</span>
+                                <span class="text-[11px] text-gray-600 block">a.n {{ $storeBank['bank_account_name'] }}</span>
                             </div>
-                            <button onclick="navigator.clipboard.writeText('8291029100'); alert('Nomor rekening BCA berhasil disalin!');" class="p-2.5 rounded-lg bg-white border border-blue-200 text-xs text-blue-700 hover:bg-blue-50 transition" title="Salin Rekening">
+                            <button onclick="navigator.clipboard.writeText('{{ $cleanRek }}'); alert('Nomor rekening {{ $storeBank['bank_name'] }} berhasil disalin!');" class="p-2.5 rounded-lg bg-white border border-blue-200 text-xs text-blue-700 hover:bg-blue-50 transition" title="Salin Rekening">
                                 <i class="fa-regular fa-copy"></i>
                             </button>
                         </div>

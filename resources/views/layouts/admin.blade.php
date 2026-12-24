@@ -124,9 +124,15 @@
             </a>
 
             <!-- Reports -->
-            <a href="{{ route('admin.reports.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition {{ request()->routeIs('admin.reports.index') ? 'bg-sage-700 text-white shadow-sm' : 'text-slate-400 hover:text-white hover:bg-slate-800' }}">
+            <a href="{{ route('admin.reports.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition {{ request()->routeIs('admin.reports.*') ? 'bg-sage-700 text-white shadow-sm' : 'text-slate-400 hover:text-white hover:bg-slate-800' }}">
                 <i class="fa-solid fa-file-invoice-dollar w-5 text-center"></i>
                 <span>Laporan Penjualan</span>
+            </a>
+
+            <!-- Store Bank & Settings -->
+            <a href="{{ route('admin.settings.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition {{ request()->routeIs('admin.settings.*') ? 'bg-sage-700 text-white shadow-sm' : 'text-slate-400 hover:text-white hover:bg-slate-800' }}">
+                <i class="fa-solid fa-building-columns w-5 text-center"></i>
+                <span>Rekening &amp; Toko</span>
             </a>
 
             <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 px-3 pb-2 pt-4">Riset & Prototipe</div>

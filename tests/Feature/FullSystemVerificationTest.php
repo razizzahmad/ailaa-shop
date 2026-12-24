@@ -215,6 +215,19 @@ class FullSystemVerificationTest extends TestCase
         $this->actingAs($this->admin)->get('/admin/laporan/cetak?period=this_month')->assertStatus(200)->assertSee('Bulan Ini');
         $this->actingAs($this->admin)->get('/admin/laporan/cetak?period=last_month')->assertStatus(200)->assertSee('Bulan Lalu');
 
+        // Store Bank & Contact Settings in Admin Portal
+        $this->actingAs($this->admin)->get('/admin/pengaturan')->assertStatus(200);
+        $this->actingAs($this->admin)->put('/admin/pengaturan', [
+            'bank_name' => 'Mandiri',
+            'bank_account_number' => '137-00-9988-7766',
+            'bank_account_name' => 'Ailaa Shop Baru',
+            'phone' => '0897-2233-456',
+            'address' => 'Jl. ZA Pagar Alam No.10, Labuhan Ratu, Bandar Lampung 35142',
+        ])->assertRedirect();
+
+        $this->assertSame('Mandiri', User::storePaymentInfo()['bank_name']);
+        $this->assertSame('137-00-9988-7766', User::storePaymentInfo()['bank_account_number']);
+
         // Quick Restock (+5 units: 10 -> 15)
         $this->actingAs($this->admin)->post('/admin/inventori/restock', [
             'variant_id' => $this->variant->id,

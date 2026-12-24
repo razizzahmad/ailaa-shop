@@ -285,12 +285,13 @@
                 </div>
 
                 <!-- Customer Service & Payment -->
+                @php $footerStore = \App\Models\User::storePaymentInfo(); @endphp
                 <div class="md:col-span-4">
                     <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Bantuan & Kontak</h4>
                     <ul class="space-y-2 text-xs text-gray-400">
                         <li class="flex items-center gap-2">
                             <i class="fa-solid fa-phone text-sage-400"></i>
-                            <span>0897-2233-456</span>
+                            <span>{{ $footerStore['phone'] }}</span>
                         </li>
                         <li class="flex items-center gap-2">
                             <i class="fa-regular fa-clock text-sage-400"></i>
@@ -298,14 +299,14 @@
                         </li>
                         <li class="flex items-start gap-2">
                             <i class="fa-solid fa-location-dot text-sage-400 mt-0.5"></i>
-                            <span>Jl. ZA Pagar Alam No.10, Labuhan Ratu, Bandar Lampung 35142</span>
+                            <span>{{ $footerStore['address'] }}</span>
                         </li>
                     </ul>
                     <div class="mt-4 pt-4 border-t border-gray-800">
                         <span class="text-[11px] text-gray-500 block mb-2">Metode Pembayaran:</span>
                         <div class="flex items-center gap-2 text-gray-300 text-xs">
-                            <span class="px-2.5 py-1 bg-blue-900/60 border border-blue-700/60 text-blue-200 rounded font-bold text-[10px]">BCA ONLY</span>
-                            <span class="text-[10px] text-gray-400">Transfer Bank BCA</span>
+                            <span class="px-2.5 py-1 bg-blue-900/60 border border-blue-700/60 text-blue-200 rounded font-bold text-[10px]">{{ strtoupper($footerStore['bank_name']) }} ONLY</span>
+                            <span class="text-[10px] text-gray-400">Transfer Bank {{ $footerStore['bank_name'] }}</span>
                         </div>
                     </div>
                 </div>

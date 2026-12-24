@@ -88,31 +88,48 @@
                     </div>
                 </div>
 
-                <div class="pt-3 border-t border-gray-100 space-y-3">
-                    <span class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
-                        <i class="fa-solid fa-building-columns text-sage-700"></i>
-                        <span>Rekening Bank Pembeli (Verifikasi Pembayaran & Refund)</span>
-                    </span>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div>
-                            <label class="block text-[11px] font-semibold text-gray-600 mb-1">Bank / E-Wallet</label>
-                            <select name="bank_name" class="w-full text-xs px-3 py-2.5 rounded-xl border border-gray-200 bg-white focus:outline-none focus:border-sage-600">
-                                <option value="">-- Pilih --</option>
-                                @foreach(['BCA', 'BRI', 'Mandiri', 'BNI', 'BSI', 'DANA', 'OVO', 'GoPay', 'ShopeePay'] as $bank)
-                                    <option value="{{ $bank }}" {{ old('bank_name', $user->bank_name) === $bank ? 'selected' : '' }}>{{ $bank }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-gray-600 mb-1">No. Rekening</label>
-                            <input type="text" name="bank_account_number" value="{{ old('bank_account_number', $user->bank_account_number) }}" placeholder="Nomor rekening" class="w-full text-xs px-3 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-gray-600 mb-1">Atas Nama</label>
-                            <input type="text" name="bank_account_name" value="{{ old('bank_account_name', $user->bank_account_name) }}" placeholder="Nama pemilik" class="w-full text-xs px-3 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
+                @if($user->isAdmin())
+                    <div class="pt-3 border-t border-gray-100">
+                        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="text-xs text-amber-900">
+                                <span class="font-bold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-building-columns text-amber-700"></i>
+                                    <span>Pengaturan Rekening Bank Toko</span>
+                                </span>
+                                <span class="text-[11px] text-amber-800 block mt-0.5">Sebagai Administrator, pengelolaan rekening penerima pembayaran dilakukan melalui Portal Admin.</span>
+                            </div>
+                            <a href="{{ route('admin.settings.index') }}" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold whitespace-nowrap text-center transition">
+                                Atur Rekening Toko &rarr;
+                            </a>
                         </div>
                     </div>
-                </div>
+                @else
+                    <div class="pt-3 border-t border-gray-100 space-y-3">
+                        <span class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
+                            <i class="fa-solid fa-building-columns text-sage-700"></i>
+                            <span>Rekening Bank Pembeli (Verifikasi Pembayaran & Refund)</span>
+                        </span>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-gray-600 mb-1">Bank / E-Wallet</label>
+                                <select name="bank_name" class="w-full text-xs px-3 py-2.5 rounded-xl border border-gray-200 bg-white focus:outline-none focus:border-sage-600">
+                                    <option value="">-- Pilih --</option>
+                                    @foreach(['BCA', 'BRI', 'Mandiri', 'BNI', 'BSI', 'DANA', 'OVO', 'GoPay', 'ShopeePay'] as $bank)
+                                        <option value="{{ $bank }}" {{ old('bank_name', $user->bank_name) === $bank ? 'selected' : '' }}>{{ $bank }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-gray-600 mb-1">No. Rekening</label>
+                                <input type="text" name="bank_account_number" value="{{ old('bank_account_number', $user->bank_account_number) }}" placeholder="Nomor rekening" class="w-full text-xs px-3 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-gray-600 mb-1">Atas Nama</label>
+                                <input type="text" name="bank_account_name" value="{{ old('bank_account_name', $user->bank_account_name) }}" placeholder="Nama pemilik" class="w-full text-xs px-3 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
+                            </div>
+                        </div>
+                    </div>
+                @endif
 
                 <button type="submit" class="w-full py-3 rounded-xl bg-sage-700 hover:bg-sage-800 text-white font-bold text-xs shadow-md transition">
                     Simpan Perubahan Data Akun
