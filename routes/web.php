@@ -62,6 +62,7 @@ Route::post('/admin/logout', [AuthController::class, 'logout'])->name('admin.log
 Route::middleware(['auth'])->group(function () {
     Route::get('/akun', [AccountController::class, 'index'])->name('account.index');
     Route::put('/akun/profil', [AccountController::class, 'updateProfile'])->name('account.profile.update');
+    Route::put('/akun/password', [AccountController::class, 'updatePassword'])->name('account.password.update');
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
     Route::post('/checkout', [CheckoutController::class, 'process'])->name('checkout.process');

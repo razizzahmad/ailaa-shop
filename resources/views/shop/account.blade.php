@@ -41,8 +41,9 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-        <!-- Left: Protected Profile Form (Address & Bank Details) -->
-        <div class="lg:col-span-6 bg-white rounded-2xl border border-gray-100 shadow-sm p-6 space-y-5">
+        <!-- Left: Protected Profile & Password Forms -->
+        <div class="lg:col-span-6 space-y-6">
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 space-y-5">
             <div class="flex items-center justify-between pb-3 border-b border-gray-100">
                 <div>
                     <h2 class="text-sm font-bold text-gray-900 uppercase tracking-wider flex items-center gap-2">
@@ -135,6 +136,52 @@
                     Simpan Perubahan Data Akun
                 </button>
             </form>
+        </div>
+
+        <!-- Change Password Card -->
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 space-y-4">
+            <div class="pb-3 border-b border-gray-100">
+                <h2 class="text-sm font-bold text-gray-900 uppercase tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-key text-sage-700"></i>
+                    <span>Ubah Kata Sandi</span>
+                </h2>
+                <p class="text-[11px] text-gray-500 mt-0.5">Perbarui kata sandi secara berkala untuk menjaga keamanan akun Anda.</p>
+            </div>
+
+            @if($errors->has('current_password') || $errors->has('password'))
+                <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs space-y-1">
+                    @foreach($errors->only(['current_password', 'password']) as $err)
+                        <div><i class="fa-solid fa-circle-exclamation mr-1"></i> {{ $err }}</div>
+                    @endforeach
+                </div>
+            @endif
+
+            <form action="{{ route('account.password.update') }}" method="POST" autocomplete="off" class="space-y-4">
+                @csrf
+                @method('PUT')
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1.5">Kata Sandi Saat Ini</label>
+                    <input type="password" name="current_password" autocomplete="current-password" placeholder="Masukkan kata sandi lama" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1.5">Kata Sandi Baru</label>
+                        <input type="password" name="password" autocomplete="new-password" placeholder="Minimal 6 karakter" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1.5">Konfirmasi Kata Sandi Baru</label>
+                        <input type="password" name="password_confirmation" autocomplete="new-password" placeholder="Ulangi kata sandi baru" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-sage-600">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Perbarui Kata Sandi</span>
+                </button>
+            </form>
+        </div>
         </div>
 
         <!-- Right: Order History -->

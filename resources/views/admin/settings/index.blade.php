@@ -83,5 +83,52 @@
         </form>
     </div>
 
+    <!-- Admin Change Password Card -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div class="pb-3 border-b border-slate-100">
+            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-key text-amber-600"></i>
+                <span>Keamanan Akun Admin &mdash; Ubah Kata Sandi</span>
+            </h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">Ubah kata sandi akun login Anda (<strong>{{ auth()->user()->email }}</strong>) demi keamanan Portal Admin.</p>
+        </div>
+
+        @if($errors->has('current_password') || $errors->has('password'))
+            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs space-y-1">
+                @foreach($errors->only(['current_password', 'password']) as $err)
+                    <div><i class="fa-solid fa-circle-exclamation mr-1"></i> {{ $err }}</div>
+                @endforeach
+            </div>
+        @endif
+
+        <form action="{{ route('account.password.update') }}" method="POST" autocomplete="off" class="space-y-4">
+            @csrf
+            @method('PUT')
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Kata Sandi Saat Ini <span class="text-rose-600">*</span></label>
+                <input type="password" name="current_password" autocomplete="current-password" placeholder="Masukkan kata sandi saat ini" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-sage-600">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Kata Sandi Baru <span class="text-rose-600">*</span></label>
+                    <input type="password" name="password" autocomplete="new-password" placeholder="Minimal 6 karakter" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-sage-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Konfirmasi Kata Sandi Baru <span class="text-rose-600">*</span></label>
+                    <input type="password" name="password_confirmation" autocomplete="new-password" placeholder="Ulangi kata sandi baru" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-sage-600">
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-2">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-md transition flex items-center gap-2">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Perbarui Kata Sandi Admin</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
 </div>
 @endsection

@@ -101,4 +101,32 @@ class AuthAndRoleTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Portal Admin');
     }
+
+    public function test_authenticated_users_can_change_password_with_valid_current_password(): void
+    {
+        $customer = User::create([
+            'name' => 'Pembeli Ganti Sandi',
+            'email' => 'ganti@example.com',
+            'phone' => '081200000002',
+            'password' => Hash::make('lama123'),
+            'role' => 'customer',
+        ]);
+
+        // Wrong current password must fail
+        $this->actingAs($customer)->put('/akun/password', [
+            'current_password' => 'salah999',
+            'password' => 'baru1234',
+            'password_confirmation' => 'baru1234',
+        ])->assertSessionHasErrors('current_password');
+
+        // Valid current password succeeds
+        $this->actingAs($customer)->put('/akun/password', [
+            'current_password' => 'lama123',
+            'password' => 'baru1234',
+            'password_confirmation' => 'baru1234',
+        ])->assertSessionHas('success');
+
+        $customer->refresh();
+        $this->assertTrue(Hash::check('baru1234', $customer->password));
+    }
 }
