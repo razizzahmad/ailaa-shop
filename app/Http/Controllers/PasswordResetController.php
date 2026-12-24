@@ -51,6 +51,21 @@ class PasswordResetController extends Controller
             'email' => $user->email,
         ]);
 
+        // Use Gmail SMTP configured dynamically in Admin Portal if present
+        $dynamicSmtp = User::storeSmtpConfig();
+        if ($dynamicSmtp) {
+            config([
+                'mail.default' => 'smtp',
+                'mail.mailers.smtp.host' => 'smtp.gmail.com',
+                'mail.mailers.smtp.port' => 587,
+                'mail.mailers.smtp.username' => $dynamicSmtp['email'],
+                'mail.mailers.smtp.password' => $dynamicSmtp['password'],
+                'mail.from.address' => $dynamicSmtp['email'],
+                'mail.from.name' => 'Ailaa Shop',
+            ]);
+            Mail::purge('smtp');
+        }
+
         try {
             Mail::send('emails.reset-password', [
                 'user' => $user,
@@ -61,12 +76,12 @@ class PasswordResetController extends Controller
             });
 
             if (config('mail.default') === 'log') {
-                return back()->with('success', 'Permintaan reset kata sandi berhasil dibuat. Aktifkan konfigurasi SMTP Gmail di Vercel agar tautan otomatis terkirim ke kotak masuk email Anda, atau hubungi CS WhatsApp.');
+                return back()->with('success', 'Permintaan reset kata sandi tercatat. Admin dapat mengaktifkan Gmail pengirim di Portal Admin → Rekening & Toko agar tautan otomatis masuk ke email, atau hubungi CS WhatsApp.');
             }
 
             return back()->with('success', 'Tautan reset kata sandi telah dikirim ke email ' . $user->email . '. Silakan cek Kotak Masuk atau folder Spam (berlaku 60 menit).');
         } catch (\Throwable $e) {
-            return back()->with('error', 'Email gagal dikirim karena konfigurasi SMTP belum lengkap. Silakan hubungi Admin via WhatsApp untuk bantuan reset.');
+            return back()->with('error', 'Email gagal dikirim (periksa Gmail & App Password di Portal Admin → Rekening & Toko). Anda juga dapat menghubungi CS via WhatsApp.');
         }
     }
 

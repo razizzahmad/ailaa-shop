@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Crypt;
 
 #[Fillable([
     'name',
@@ -24,8 +25,10 @@ use Illuminate\Notifications\Notifiable;
     'bank_name',
     'bank_account_number',
     'bank_account_name',
+    'smtp_email',
+    'smtp_password',
 ])]
-#[Hidden(['password', 'remember_token'])]
+#[Hidden(['password', 'remember_token', 'smtp_password'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -83,6 +86,33 @@ class User extends Authenticatable
             'bank_account_name' => $owner?->bank_account_name ?: 'Ailaa Shop Official',
             'phone' => $owner?->phone ?: '0897-2233-456',
             'address' => $owner?->address ?: 'Jl. ZA Pagar Alam No.10, Labuhan Ratu, Bandar Lampung 35142',
+            'smtp_email' => $owner?->smtp_email,
+            'has_smtp_password' => ! empty($owner?->smtp_password),
+        ];
+    }
+
+    /**
+     * Retrieve decrypted Gmail SMTP credentials configured by admin, if available.
+     *
+     * @return array{email: string, password: string}|null
+     */
+    public static function storeSmtpConfig(): ?array
+    {
+        $owner = self::where('role', 'admin')->orderBy('id')->first();
+
+        if (! $owner || empty($owner->smtp_email) || empty($owner->smtp_password)) {
+            return null;
+        }
+
+        try {
+            $decrypted = Crypt::decryptString($owner->smtp_password);
+        } catch (\Throwable) {
+            return null;
+        }
+
+        return [
+            'email' => $owner->smtp_email,
+            'password' => $decrypted,
         ];
     }
 }

@@ -118,4 +118,5 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/pengaturan', [SettingController::class, 'index'])->name('settings.index');
     Route::put('/pengaturan', [SettingController::class, 'update'])->name('settings.update');
     Route::put('/pengaturan/email', [SettingController::class, 'updateAdminEmail'])->name('settings.email');
+    Route::put('/pengaturan/smtp', [SettingController::class, 'updateSmtp'])->name('settings.smtp');
 });

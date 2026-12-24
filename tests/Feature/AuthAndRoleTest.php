@@ -157,6 +157,17 @@ class AuthAndRoleTest extends TestCase
 
         $this->assertTrue(DB::table('password_reset_tokens')->where('email', 'ailaashop.real@gmail.com')->exists());
 
+        // Admin can also configure encrypted Gmail SMTP sender directly from Admin Portal
+        $this->actingAs($admin)->put('/admin/pengaturan/smtp', [
+            'smtp_email' => 'ailaashop.sender@gmail.com',
+            'smtp_password' => 'abcd efgh ijkl mnop',
+        ])->assertSessionHas('success');
+
+        $smtpConfig = User::storeSmtpConfig();
+        $this->assertNotNull($smtpConfig);
+        $this->assertSame('ailaashop.sender@gmail.com', $smtpConfig['email']);
+        $this->assertSame('abcdefghijklmnop', $smtpConfig['password']);
+
         // Reset password with known token succeeds
         $token = 'test-reset-token-123456';
         DB::table('password_reset_tokens')->where('email', 'ailaashop.real@gmail.com')->update([
