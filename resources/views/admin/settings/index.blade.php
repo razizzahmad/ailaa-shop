@@ -83,15 +83,33 @@
         </form>
     </div>
 
-    <!-- Admin Change Password Card -->
-    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+    <!-- Admin Email & Change Password Card -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
         <div class="pb-3 border-b border-slate-100">
             <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
                 <i class="fa-solid fa-key text-amber-600"></i>
-                <span>Keamanan Akun Admin &mdash; Ubah Kata Sandi</span>
+                <span>Keamanan Akun Admin &mdash; Email Login &amp; Kata Sandi</span>
             </h3>
-            <p class="text-[11px] text-slate-500 mt-0.5">Ubah kata sandi akun login Anda (<strong>{{ auth()->user()->email }}</strong>) demi keamanan Portal Admin.</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Ubah email login ke Gmail aktif mitra agar fitur Lupa Kata Sandi juga aktif untuk Admin, serta perbarui kata sandi akun Anda.</p>
         </div>
+
+        @if($errors->has('admin_email'))
+            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+                <i class="fa-solid fa-circle-exclamation mr-1"></i> {{ $errors->first('admin_email') }}
+            </div>
+        @endif
+
+        <form action="{{ route('admin.settings.email') }}" method="POST" class="flex flex-col sm:flex-row items-end gap-3 pb-5 border-b border-slate-100">
+            @csrf
+            @method('PUT')
+            <div class="flex-1 w-full">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Email Login Admin Aktif</label>
+                <input type="email" name="admin_email" value="{{ old('admin_email', auth()->user()->email) }}" placeholder="Contoh: ailaashop.lampung@gmail.com" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 font-semibold text-slate-900 focus:outline-none focus:border-sage-600">
+            </div>
+            <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow-sm transition whitespace-nowrap">
+                Simpan Email Admin
+            </button>
+        </form>
 
         @if($errors->has('current_password') || $errors->has('password'))
             <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs space-y-1">

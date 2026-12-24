@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
@@ -128,5 +129,50 @@ class AuthAndRoleTest extends TestCase
 
         $customer->refresh();
         $this->assertTrue(Hash::check('baru1234', $customer->password));
+    }
+
+    public function test_forgot_password_reset_flow_and_admin_email_update(): void
+    {
+        $admin = User::create([
+            'name' => 'Owner Ailaa Shop',
+            'email' => 'admin@ailaashop.com',
+            'phone' => '0897-2233-456',
+            'password' => Hash::make('password'),
+            'role' => 'admin',
+        ]);
+
+        // Admin updates email from dummy to real Gmail directly in Admin Portal
+        $this->actingAs($admin)->put('/admin/pengaturan/email', [
+            'admin_email' => 'ailaashop.real@gmail.com',
+        ])->assertSessionHas('success');
+
+        $admin->refresh();
+        $this->assertSame('ailaashop.real@gmail.com', $admin->email);
+
+        // Forgot password request creates token for the new email
+        $this->get('/lupa-password')->assertStatus(200);
+        $this->post('/lupa-password', [
+            'email' => 'ailaashop.real@gmail.com',
+        ])->assertSessionHas('success');
+
+        $this->assertTrue(DB::table('password_reset_tokens')->where('email', 'ailaashop.real@gmail.com')->exists());
+
+        // Reset password with known token succeeds
+        $token = 'test-reset-token-123456';
+        DB::table('password_reset_tokens')->where('email', 'ailaashop.real@gmail.com')->update([
+            'token' => Hash::make($token),
+        ]);
+
+        $this->get('/reset-password/' . $token . '?email=ailaashop.real@gmail.com')->assertStatus(200);
+        $this->post('/reset-password', [
+            'token' => $token,
+            'email' => 'ailaashop.real@gmail.com',
+            'password' => 'sandibaru99',
+            'password_confirmation' => 'sandibaru99',
+        ])->assertRedirect('/login');
+
+        $admin->refresh();
+        $this->assertTrue(Hash::check('sandibaru99', $admin->password));
+        $this->assertFalse(DB::table('password_reset_tokens')->where('email', 'ailaashop.real@gmail.com')->exists());
     }
 }

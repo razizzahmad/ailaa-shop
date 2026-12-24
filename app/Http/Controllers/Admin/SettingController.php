@@ -46,4 +46,24 @@ class SettingController extends Controller
 
         return back()->with('success', 'Pengaturan rekening bank & informasi toko berhasil diperbarui! Perubahan langsung tampil di halaman Checkout & Invoice pembeli.');
     }
+
+    /**
+     * Update the currently logged-in admin's login email address.
+     */
+    public function updateAdminEmail(Request $request): RedirectResponse
+    {
+        $user = Auth::user();
+
+        $validated = $request->validate([
+            'admin_email' => 'required|email|max:150|unique:users,email,' . $user->id,
+        ], [
+            'admin_email.unique' => 'Email tersebut sudah digunakan oleh akun lain.',
+        ]);
+
+        $user->update([
+            'email' => $validated['admin_email'],
+        ]);
+
+        return back()->with('success', 'Email login Admin berhasil diubah menjadi ' . $validated['admin_email'] . '. Email ini sekarang dapat digunakan untuk login dan fitur Lupa Kata Sandi!');
+    }
 }

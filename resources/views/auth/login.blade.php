@@ -49,6 +49,9 @@
                         <input type="checkbox" name="remember" class="rounded border-gray-300 text-sage-700 focus:ring-sage-600">
                         <span>Ingat saya di perangkat ini</span>
                     </label>
+                    <a href="{{ route('password.request') }}" class="font-semibold text-sage-700 hover:text-sage-900 hover:underline">
+                        Lupa kata sandi?
+                    </a>
                 </div>
 
                 <button type="submit" class="w-full py-3.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2">
