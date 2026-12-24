@@ -150,9 +150,12 @@
 
             @if($errors->has('current_password') || $errors->has('password'))
                 <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs space-y-1">
-                    @foreach($errors->only(['current_password', 'password']) as $err)
-                        <div><i class="fa-solid fa-circle-exclamation mr-1"></i> {{ $err }}</div>
-                    @endforeach
+                    @error('current_password')
+                        <div><i class="fa-solid fa-circle-exclamation mr-1"></i> {{ $message }}</div>
+                    @enderror
+                    @error('password')
+                        <div><i class="fa-solid fa-circle-exclamation mr-1"></i> {{ $message }}</div>
+                    @enderror
                 </div>
             @endif
 

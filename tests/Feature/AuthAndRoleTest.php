@@ -113,12 +113,17 @@ class AuthAndRoleTest extends TestCase
             'role' => 'customer',
         ]);
 
-        // Wrong current password must fail
-        $this->actingAs($customer)->put('/akun/password', [
-            'current_password' => 'salah999',
-            'password' => 'baru1234',
-            'password_confirmation' => 'baru1234',
-        ])->assertSessionHasErrors('current_password');
+        // Wrong current password must fail cleanly and render the error message (no 500)
+        $this->actingAs($customer)
+            ->from('/akun')
+            ->followingRedirects()
+            ->put('/akun/password', [
+                'current_password' => 'salah999',
+                'password' => 'baru1234',
+                'password_confirmation' => 'baru1234',
+            ])
+            ->assertStatus(200)
+            ->assertSee('Kata sandi saat ini tidak sesuai.');
 
         // Valid current password succeeds
         $this->actingAs($customer)->put('/akun/password', [
