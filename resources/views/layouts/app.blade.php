@@ -85,11 +85,12 @@
                             <i class="fa-solid fa-gauge-high"></i> Portal Admin
                         </a>
                         <span>|</span>
+                    @else
+                        <a href="{{ route('account.index') }}" class="hover:text-white transition flex items-center gap-1 font-semibold text-white">
+                            <i class="fa-solid fa-user-circle"></i> {{ auth()->user()->name }}
+                        </a>
+                        <span>|</span>
                     @endif
-                    <a href="{{ route('account.index') }}" class="hover:text-white transition flex items-center gap-1 font-semibold text-white">
-                        <i class="fa-solid fa-user-circle"></i> {{ auth()->user()->name }}
-                    </a>
-                    <span>|</span>
                     <form action="{{ route('logout') }}" method="POST" class="inline">
                         @csrf
                         <button type="submit" class="hover:text-rose-300 transition flex items-center gap-1">
@@ -188,8 +189,9 @@
                     @auth
                         @if(auth()->user()->isAdmin())
                             <a href="{{ route('admin.dashboard') }}" class="block px-3 py-2 rounded-lg text-sm font-bold text-slate-900 bg-amber-100">⚙️ Portal Admin</a>
+                        @else
+                            <a href="{{ route('account.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold text-sage-800 bg-sage-50">👤 Akun Saya ({{ auth()->user()->name }})</a>
                         @endif
-                        <a href="{{ route('account.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold text-sage-800 bg-sage-50">👤 Akun Saya ({{ auth()->user()->name }})</a>
                         <form action="{{ route('logout') }}" method="POST">
                             @csrf
                             <button type="submit" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-rose-700 hover:bg-rose-50">🚪 Keluar</button>

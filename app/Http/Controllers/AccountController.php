@@ -12,11 +12,16 @@ use Illuminate\View\View;
 class AccountController extends Controller
 {
     /**
-     * Show authenticated user's profile, protected address & bank details, and order history.
+     * Show authenticated customer's profile, protected address & bank details, and order history.
+     * Admins are redirected directly to Admin Portal settings.
      */
-    public function index(): View
+    public function index(): View|RedirectResponse
     {
         $user = Auth::user();
+
+        if ($user->isAdmin()) {
+            return redirect()->route('admin.settings.index');
+        }
 
         $orders = Order::where('user_id', $user->id)
             ->with('items')
